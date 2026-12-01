@@ -337,21 +337,21 @@ function guideContent() {
       h("li", null, h("b", null, "Check names in the Directory"), " and validate them locally before any approach.")),
     h("p", { class: "muted", style: "font-size:14px;margin:0 0 14px" }, "Menu: ", h("b", { style: "font-weight:500" }, "Plan a communication"), " starts here · ", h("b", { style: "font-weight:500" }, "Platforms"), " answers platform questions · ", h("b", { style: "font-weight:500" }, "Directory"), " lists outlets and contacts · ", h("b", { style: "font-weight:500" }, "How it works"), " holds the full method. Press / to search.")];
 }
-function welcome() {
-  let seen = false; try { seen = localStorage.getItem("pb-welcome") === "1"; } catch (e) {}
-  if (seen) return null;
-  const box = h("div", { class: "welcome", role: "note" }, guideContent(),
-    h("div", { style: "display:flex;gap:12px;align-items:center;flex-wrap:wrap" },
-      h("button", { class: "btn pink", onclick: () => { try { localStorage.setItem("pb-welcome", "1"); } catch (e) {} box.remove(); toast("You can reopen this guide from “Guide” in the menu"); } }, "Got it"),
-      h("span", { class: "muted", style: "font-size:13.5px" }, "You can reopen this guide anytime from “Guide” in the menu.")));
-  return box;
-}
-function openGuide() {
+// The guide opens by itself on the first visit and must be acknowledged; afterwards the "Guide" button reopens it.
+const GUIDE_KEY = "pb-guide-seen-v2";
+function openGuide(first) {
   const d = document.getElementById("guide");
-  d.replaceChildren(h("div", { class: "welcome", style: "margin:0;border:0" }, guideContent(),
-    h("div", { style: "display:flex;gap:10px;flex-wrap:wrap" }, h("a", { class: "btn pink", href: "#/", onclick: () => d.close() }, "Go to the start page"), h("button", { class: "btn ghost", onclick: () => d.close() }, "Close"))));
+  const done = () => { try { localStorage.setItem(GUIDE_KEY, "1"); } catch (e) {} d.close(); if (first) toast("You can reopen this guide anytime from “Guide” in the menu"); };
+  d.replaceChildren(h("div", { class: "welcome", style: "margin:0;border:0" },
+    first ? h("div", { class: "eyebrow" }, "Welcome to the Hunterston Communication Playbook") : null, guideContent(),
+    h("div", { style: "display:flex;gap:12px;flex-wrap:wrap;align-items:center" },
+      h("button", { class: "btn pink", onclick: done }, first ? "Got it, let’s start" : "Close"),
+      first ? h("span", { class: "muted", style: "font-size:13.5px" }, "You can reopen this guide anytime from “Guide” in the menu.") : null)));
+  d.oncancel = first ? e => e.preventDefault() : null; // first visit: must press the button
   try { d.showModal(); } catch (e) { d.setAttribute("open", ""); }
+  d.querySelector("button")?.focus();
 }
+function maybeFirstVisit() { let seen = false; try { seen = localStorage.getItem(GUIDE_KEY) === "1"; } catch (e) { seen = true; } if (!seen) openGuide(true); }
 function pageHome() {
   const hero = h("header", { class: "hero" }, h("div", { class: "in" },
     h("div", { class: "kicker" }, h("i", null, ico("book")), "For Eneus and its communication partners"),
@@ -363,7 +363,7 @@ function pageHome() {
   const other = sec("other", "Looking for something specific?", null, h("div", { class: "grid g2" },
     h("a", { class: "need", href: "#/platforms" }, iconBox("layers", "navy"), h("div", { class: "t" }, h("b", null, "A question about a platform"), h("small", null, "Account rules, formats and how each platform is used per topic")), h("span", { class: "go" }, ico("arrow"))),
     h("a", { class: "need", href: "#/directory" }, iconBox("book", "navy"), h("div", { class: "t" }, h("b", null, "A media outlet or contact"), h("small", null, "Outlets, journalists, institutions and creators")), h("span", { class: "go" }, ico("arrow")))));
-  return [hero, h("main", null, h("div", { class: "in" }, searchBox(true), welcome(), topics, other,
+  return [hero, h("main", null, h("div", { class: "in" }, searchBox(true), topics, other,
     h("p", { class: "muted", style: "font-size:14px" }, "Want the full method? ", h("a", { href: "#/how-it-works" }, "See how the playbook works"), ".")))];
 }
 
@@ -704,9 +704,10 @@ function focusSearch() {
   else document.querySelector(".bigsearch input")?.focus();
 }
 document.getElementById("searchbtn").onclick = focusSearch;
-document.getElementById("guidebtn").onclick = openGuide;
+document.getElementById("guidebtn").onclick = () => openGuide(false);
 document.addEventListener("keydown", e => { if (e.key === "/" && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); focusSearch(); } });
 route();
+maybeFirstVisit();
 }
 </script>
 </body>

@@ -11,7 +11,7 @@ window.PB = {
 
   needs: [
     { need: "Set account ownership, monitoring and publishing rules", tool: "Platform control", covers: "Ownership · monitoring · publishing", href: "#/basics/platform-control", icon: "shield" },
-    { need: "Choose a route for a communication need", tool: "Territory playcards", covers: "Media outlets · platform roles", href: "#/territories", icon: "map" },
+    { need: "Choose a route for a communication need", tool: "Territory playcards", covers: "Media outlets · platform roles", href: "#/", icon: "map" },
     { need: "Select an outlet, institution or partner", tool: "Carrier selection", covers: "Relevance · credibility · reach", href: "#/activation/carrier-selection", icon: "users" },
     { need: "Build the distribution route", tool: "Route builder", covers: "Source · platform · format · distribution", href: "#/activation/route-builder", icon: "route" },
     { need: "Check named examples and current options", tool: "Working directory", covers: "Outlets · journalists · institutions · creators", href: "#/directory", icon: "book" },

@@ -195,6 +195,46 @@ footer.site a{color:var(--on2)}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
 .toast.show{opacity:1}
 
+
+/* simplified journey */
+details.more{margin-top:14px;background:var(--surface);border-radius:14px;padding:0 18px}
+details.more>summary{cursor:pointer;padding:13px 0;font-size:14.5px;color:var(--pinkInk);font-weight:500;list-style:none;display:flex;align-items:center;gap:8px}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"+";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--blush);font-size:14px;line-height:1}
+details.more[open]>summary::before{content:"–"}
+.morebody{padding:0 0 16px}
+.platcard details.more{background:var(--bg);margin-top:14px}
+.checks{display:flex;flex-direction:column;gap:12px}.chk{display:flex;gap:12px;align-items:flex-start;font-size:14.5px}.chk b{font-weight:500}
+.dsel{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:14.5px;max-width:320px}
+dialog#guide{border:0;border-radius:var(--r);padding:8px;max-width:620px;width:calc(100% - 32px);box-shadow:0 30px 80px rgba(21,35,58,.35)}
+dialog#guide::backdrop{background:rgba(21,35,58,.55)}
+.topics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:34px}
+.topic{display:flex;flex-direction:column;gap:10px;background:var(--surface);border-radius:var(--r);padding:20px;text-decoration:none;color:var(--ink);transition:transform .12s,box-shadow .12s;min-height:230px}
+.topic:hover{transform:translateY(-3px);box-shadow:0 0 0 2px var(--pink)}
+.topic .tt{font-size:18px;font-weight:500;line-height:1.25}
+.topic .td{font-size:14px;color:var(--muted)}
+.topic .arrowlink{margin-top:auto}
+.welcome{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;margin-bottom:22px}
+.welcome .wtitle{font-weight:500;font-size:16.5px;margin-bottom:6px}
+.welcome ol{margin:0 0 12px;padding-left:20px}.welcome li{margin:4px 0}.welcome b{font-weight:500}
+.steps{display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:62px;z-index:5;background:var(--bg);padding:12px 0;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.steps a{text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px}
+.steps a:hover{border-color:var(--pink);color:var(--pinkInk)}
+.stepsec{padding-top:10px;margin-bottom:44px;scroll-margin-top:130px}
+.stephead{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px}
+.stephead h2{font-size:24px}
+.stepnum{width:44px;height:44px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-size:19px;font-weight:500;flex:none}
+.prow a.p{color:var(--ink);text-decoration:none}.prow a.p:hover{color:var(--pinkInk)}
+.platcard{background:var(--surface);border-radius:var(--r);padding:20px 22px;scroll-margin-top:90px}
+.platcard.hl{box-shadow:0 0 0 3px var(--pink)}
+.pc-head{display:flex;align-items:center;gap:14px}.pc-head h3{margin:0;font-weight:500;font-size:19px;flex:1}
+.pc-gen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px;margin-top:14px;font-size:14.5px}
+.uses{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.use{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1.3fr) minmax(0,1.3fr);gap:14px;background:var(--bg);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px}
+.use:hover{box-shadow:0 0 0 2px var(--blush)}
+.use .ut{font-weight:500}.use .fmt{color:var(--pinkInk)}.use .omp{color:var(--muted);font-size:13px}
+@media (max-width:1000px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.topics,.pc-gen,.use{grid-template-columns:1fr}.topic{min-height:0}.use{gap:2px}}
 @media (max-width:1000px){
   .g5,.g6{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .flow.c4,.flow.c5{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}.flow>.step::after{display:none}
@@ -219,13 +259,12 @@ footer.site a{color:var(--on2)}
 <nav class="nav"><div class="in">
   <a class="brand" href="#/"><img src="logo-white.png" alt="FatCat9"><span>Hunterston Communication Playbook</span></a>
   <div class="navlinks" id="navlinks">
-    <a href="#/" data-k="home">Start</a>
-    <a href="#/territories" data-k="territories">Territories</a>
-    <a href="#/activation" data-k="activation">Activation</a>
+    <a href="#/" data-k="home">Plan a communication</a>
+    <a href="#/platforms" data-k="platforms">Platforms</a>
     <a href="#/directory" data-k="directory">Directory</a>
-    <a href="#/operating-model" data-k="operating-model">Operating model</a>
-    <a href="#/basics" data-k="basics">Basics</a>
+    <a href="#/how-it-works" data-k="how">How it works</a>
   </div>
+  <button class="searchbtn" id="guidebtn" aria-label="How to use this site"><span data-i="compass"></span> Guide</button>
   <button class="searchbtn" id="searchbtn" aria-label="Search the playbook"><span data-i="search"></span> Search <kbd>/</kbd></button>
   <button class="menubtn" id="menubtn" aria-label="Open menu"><span data-i="menu"></span></button>
 </div></nav>
@@ -235,6 +274,7 @@ footer.site a{color:var(--on2)}
   <div>Period covered: 1 July 2025 – 30 October 2026 · Data checked Nov 2026 · <a href="../hunterston-library/">Conversation Library</a> · <a href="../hunterston-recommendations/">Recommendations</a></div>
 </div></footer>
 <div class="toast" id="toast">Link copied</div>
+<dialog id="guide" aria-labelledby="guide-title"></dialog>
 
 <script src="icons.js"></script>
 <script src="data.js"></script>
@@ -287,87 +327,147 @@ const legend = () => h("div", { class: "legend" }, Object.entries(TIERS).map(([k
 const dirById = Object.fromEntries(D.directory.map(d => [d.id, d]));
 
 // ---------- pages ----------
+// ---------- plain-language topic labels (from the playbook's selector) ----------
+const TOPIC_ICON = { 1: "map", 2: "shield", 3: "leaf", 4: "landmark", 5: "pound" };
+function guideContent() {
+  return [h("div", { class: "wtitle", id: "guide-title" }, "How to use this site in three steps"),
+    h("ol", null,
+      h("li", null, h("b", null, "Choose what you are communicating about"), " on the start page — one of five topics."),
+      h("li", null, h("b", null, "Follow the four steps"), " on that topic’s page: who carries it, where to publish, what to check before activating, and how to know it worked."),
+      h("li", null, h("b", null, "Check names in the Directory"), " and validate them locally before any approach.")),
+    h("p", { class: "muted", style: "font-size:14px;margin:0 0 14px" }, "Menu: ", h("b", { style: "font-weight:500" }, "Plan a communication"), " starts here · ", h("b", { style: "font-weight:500" }, "Platforms"), " answers platform questions · ", h("b", { style: "font-weight:500" }, "Directory"), " lists outlets and contacts · ", h("b", { style: "font-weight:500" }, "How it works"), " holds the full method. Press / to search.")];
+}
+// The guide opens by itself on the first visit and must be acknowledged; afterwards the "Guide" button reopens it.
+const GUIDE_KEY = "pb-guide-seen-v2";
+function openGuide(first) {
+  const d = document.getElementById("guide");
+  const done = () => { try { localStorage.setItem(GUIDE_KEY, "1"); } catch (e) {} d.close(); if (first) toast("You can reopen this guide anytime from “Guide” in the menu"); };
+  d.replaceChildren(h("div", { class: "welcome", style: "margin:0;border:0" },
+    first ? h("div", { class: "eyebrow" }, "Welcome to the Hunterston Communication Playbook") : null, guideContent(),
+    h("div", { style: "display:flex;gap:12px;flex-wrap:wrap;align-items:center" },
+      h("button", { class: "btn pink", onclick: done }, first ? "Got it, let’s start" : "Close"),
+      first ? h("span", { class: "muted", style: "font-size:13.5px" }, "You can reopen this guide anytime from “Guide” in the menu.") : null)));
+  d.oncancel = first ? e => e.preventDefault() : null; // first visit: must press the button
+  try { d.showModal(); } catch (e) { d.setAttribute("open", ""); }
+  d.querySelector("button")?.focus();
+}
+function maybeFirstVisit() { let seen = false; try { seen = localStorage.getItem(GUIDE_KEY) === "1"; } catch (e) { seen = true; } if (!seen) openGuide(true); }
 function pageHome() {
   const hero = h("header", { class: "hero" }, h("div", { class: "in" },
-    h("div", { class: "kicker" }, h("i", null, ico("book")), "Reference playbook for Eneus and its communication partners"),
+    h("div", { class: "kicker" }, h("i", null, ico("book")), "For Eneus and its communication partners"),
     h("h1", null, "Hunterston Communication Playbook"),
-    h("p", { class: "lede" }, D.meta.lede), checked()));
-  const search = searchBox(true);
-  const needs = sec("start-with-need", "I need to…", "Start with the decision; each tool opens the section that resolves it.",
-    h("div", { class: "grid g2" }, D.needs.map(n => h("a", { class: "need", href: n.href },
-      iconBox(n.icon, "blush"), h("div", { class: "t" }, h("b", null, n.need), h("small", null, n.tool + " · " + n.covers)), h("span", { class: "go" }, ico("arrow"))))));
-  const terr = sec("start-with-task", "The task is about…", "Start with the communication requirement—not with a platform or outlet.",
-    rule("Selector rule", D.selectorRule),
-    h("div", { class: "colhead" }, h("span", null, "When the task is about"), h("span", null, "Start with"), h("span", null, "Distribution job"), h("span", null, "")),
-    h("div", { class: "grid" }, TN.map(t => h("a", { class: "trow", href: "#/territories/" + t.slug },
-      h("span", { style: "font-size:15.5px" }, t.task),
-      h("span", { class: "terr" }, iconBox(t.icon, "pink", true), String(t.n).padStart(2, "0") + " · " + t.name),
-      h("span", { class: "job" }, t.distJob),
-      h("span", { class: "arrowlink", style: "justify-self:end" }, "Media & platforms ", ico("arrow"))))));
-  const quick = sec("directory-shortcuts", "Find a contact or outlet", "Named outlets, journalists, institutions and creators—validate each one locally before engagement.",
-    h("div", { class: "grid g4" }, [["outlet", "Media outlets", "newspaper"], ["journalist", "Journalists", "mic"], ["institution", "Institutions & validators", "building"], ["creator", "Creators & partners", "video"]].map(([k, l, ic]) =>
-      h("a", { class: "need", href: "#/directory?type=" + k }, iconBox(ic, "navy"), h("div", { class: "t" }, h("b", null, l), h("small", null, D.directory.filter(d => d.type === k).length + " entries")), h("span", { class: "go" }, ico("arrow"))))));
-  const how = sec("how-to-use", "How to use this playbook", "Built for Eneus and any agency, media partner or institution communicating about the Hunterston Data Centre.",
-    h("div", { class: "grid g3" }, D.howTo.map((x, i) => h("div", { class: "card" }, h("div", { class: "num" }, String(i + 1).padStart(2, "0")), h("h3", { style: "font-weight:500;margin:10px 0 6px;font-size:16.5px" }, x.t), h("div", { class: "muted" }, x.d)))));
-  return [hero, h("main", null, h("div", { class: "in" }, search, needs, terr, quick, how))];
+    h("p", { class: "lede" }, "Choose a topic and follow a step-by-step route: who should carry it, where to publish, what to check before activating and how to know it worked.")));
+  const topics = h("section", { id: "topics" }, h("h2", { style: "font-size:24px;margin-bottom:14px" }, "What are you communicating about?"), h("div", { class: "topics" }, TN.map(t => h("a", { class: "topic", href: "#/plan/" + t.slug },
+    iconBox(TOPIC_ICON[t.n], "pink"), h("div", { class: "tt" }, t.task), h("div", { class: "td" }, t.summary),
+    h("span", { class: "arrowlink" }, "Open the route ", ico("arrow"))))));
+  const other = sec("other", "Looking for something specific?", null, h("div", { class: "grid g2" },
+    h("a", { class: "need", href: "#/platforms" }, iconBox("layers", "navy"), h("div", { class: "t" }, h("b", null, "A question about a platform"), h("small", null, "Account rules, formats and how each platform is used per topic")), h("span", { class: "go" }, ico("arrow"))),
+    h("a", { class: "need", href: "#/directory" }, iconBox("book", "navy"), h("div", { class: "t" }, h("b", null, "A media outlet or contact"), h("small", null, "Outlets, journalists, institutions and creators")), h("span", { class: "go" }, ico("arrow")))));
+  return [hero, h("main", null, h("div", { class: "in" }, searchBox(true), topics, other,
+    h("p", { class: "muted", style: "font-size:14px" }, "Want the full method? ", h("a", { href: "#/how-it-works" }, "See how the playbook works"), ".")))];
 }
 
-function pageTerritories() {
-  const header = head([["Start", "#/"], ["Territories"]], "Territory playcards", "map", "Five playcards. One cross-territory system.",
-    "Use the territories to define the communication task; use the system to select the carrier, relationship, platform, format and distribution route.");
-  const body = h("div", { class: "in" },
-    rule("Common operating direction", D.commonDirection),
-    sec("territories", "Choose a territory", null,
-      h("div", { class: "grid g5" }, TN.map(t => h("a", { class: "card", href: "#/territories/" + t.slug, style: "text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:8px" },
-        h("div", { style: "display:flex;justify-content:space-between" }, iconBox(t.icon, "blush"), h("span", { class: "num" }, String(t.n).padStart(2, "0"))),
-        h("div", { class: "label", style: "margin:6px 0 0" }, t.name), h("div", { style: "font-weight:500;font-size:17px" }, t.job),
-        h("div", { class: "muted", style: "font-size:14px" }, t.summary), h("span", { class: "arrowlink", style: "margin-top:auto" }, "Open playcards ", ico("arrow")))))),
-    sec("system", "Cross-territory system: media, voices & distribution", "Apply across all five territories to select the carrier, manage the relationship and route information with appropriate controls.",
-      h("a", { class: "btn pink", href: "#/activation" }, "Open the activation rules ", ico("arrow"))),
-    sec("how-to-use-territories", "How to use the territories and system", "Each territory defines a distinct communication need. The cross-territory system then determines who carries the information and how it travels.",
-      h("div", { class: "flow c3" }, D.territoryHowTo.map((x, i) => h("div", { class: "card step" + (i === 2 ? " dark" : "") },
-        h("div", { class: "top" }, iconBox(["users", "route", "bolt"][i], i === 2 ? "pink" : "blush"), h("span", { class: "num", style: i === 2 ? "color:var(--pink)" : "" }, String(i + 1).padStart(2, "0"))),
-        h("h3", null, x.t), h("div", { class: "muted", style: "margin-top:6px" }, x.d))))));
-  return [header, h("main", null, body)];
+// ---------- roadmap: one page, four steps ----------
+function stepHead(n, title, sub) {
+  return h("div", { class: "stephead" }, h("span", { class: "stepnum" }, n), h("div", null, h("h2", null, title), sub ? h("p", { class: "sub", style: "margin:0" }, sub) : null));
 }
-
-function pageTerritory(slug, tab) {
+function more(label, ...body) { return h("details", { class: "more" }, h("summary", null, label), h("div", { class: "morebody" }, ...body)); }
+const TIER_HELP = { lead: "Use first", support: "Use alongside the lead route", cond: "Use only after checking the condition", esc: "Use only when the issue is material" };
+function pageRoadmap(slug) {
   const t = TN.find(x => x.slug === slug); if (!t) return pageNotFound();
-  tab = tab === "platforms" ? "platforms" : "media";
-  const M = t.media, P = t.platforms, C = tab === "media" ? M : P;
-  const sw = h("div", { class: "tswitch" }, TN.map(x => h("a", { href: "#/territories/" + x.slug + "/" + tab, class: x === t ? "on" : null }, String(x.n).padStart(2, "0") + (x === t ? " · " + x.name : ""))));
-  const header = head([["Start", "#/"], ["Territories", "#/territories"], [String(t.n).padStart(2, "0") + " " + t.name]],
-    "Territory " + t.n + " · " + t.job, t.icon, C.title, C.sub, sw);
-  const tabs = h("div", { class: "tabs", role: "tablist" },
-    h("a", { href: "#/territories/" + slug + "/media", class: tab === "media" ? "on" : null, role: "tab" }, ico("newspaper"), "Media outlets ", h("small", null, "who carries it")),
-    h("a", { href: "#/territories/" + slug + "/platforms", class: tab === "platforms" ? "on" : null, role: "tab" }, ico("layers"), "Platforms & formats ", h("small", null, "where · what · when")));
-  let content;
-  if (tab === "media") {
-    content = [rule("Media job", M.job),
-      sec("outlets", "Outlets for this territory", "Colour shows how readily each route should be used. Open an outlet for its full directory entry.",
-        h("div", { class: "grid g4" }, M.outlets.map(o => h("div", { class: "card outlet" },
-          h("h3", null, o.name), h("div", null, h("span", { class: "pill t-" + o.tier }, o.role.toUpperCase())), h("div", { class: "cond" }, o.cond),
-          h("div", { class: "why" }, o.why), h("div", { class: "foot" }, o.foot),
-          o.dir ? h("a", { class: "arrowlink dirlink", href: "#/directory?id=" + o.dir }, "Directory entry ", ico("arrow")) : null))), legend()),
-      M.activate ? h("div", { class: "actsig" }, h("div", { class: "a" }, h("b", null, "ACTIVATE"), M.activate), h("div", { class: "s" }, h("b", null, "SIGNAL"), M.signal)) : null,
-      M.warn ? note(M.warn.label, M.warn.text, true) : null,
-      h("div", { class: "src" }, M.sources)];
-  } else {
-    const max = Math.max(...P.bars.data.map(d => d[1]));
-    content = [rule("Platform job", P.job),
-      sec("platforms", "Platforms, jobs and formats", "Own every account; publish only where the platform has a job for this territory.",
-        h("div", { class: "split" },
-          h("div", { class: "ptable" }, h("div", { class: "phead" }, h("span", null, "Platform"), h("span", null, "Job"), h("span", null, "Best format"), h("span", null, "Own / monitor / publish")),
-            P.rows.map(r => h("div", { class: "prow" }, h("span", { class: "p" }, iconBox(r.icon, "navy", true), r.p), h("span", null, r.job), h("span", { class: "fmt" }, r.fmt), h("span", { class: "omp" }, r.omp)))),
-          h("aside", { class: "volume", "aria-label": "Conversation volume" }, h("h4", null, "CONVERSATION VOLUME"), h("p", null, P.bars.title),
-            P.bars.data.map(([l, v]) => h("div", { class: "bar" }, h("span", null, l), h("span", { class: "tr" }, h("span", { class: "fill", style: "width:" + Math.max(2, 100 * v / max) + "%" }), h("span", { class: "v" }, v.toLocaleString("en-GB"))))),
-            h("small", null, "Volume describes conversation; it does not set priority.")))),
-      note(P.note.label, P.note.text), h("div", { class: "src" }, "Evidence cue: " + P.cue)];
-  }
-  const nav = h("div", { style: "display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px" },
-    tab === "media" ? h("a", { class: "btn ghost", href: "#/territories/" + slug + "/platforms" }, "Next: platforms & formats ", ico("arrow")) : h("a", { class: "btn ghost", href: "#/territories/" + slug + "/media" }, "Back to media outlets"),
-    h("a", { class: "btn pink", href: "#/activation" }, "Then apply the activation rules ", ico("arrow")));
-  return [header, h("main", null, h("div", { class: "in" }, tabs, content, nav))];
+  const M = t.media, P = t.platforms, A = D.activation;
+  const sw = h("div", { class: "tswitch" }, TN.map(x => h("a", { href: "#/plan/" + x.slug, class: x === t ? "on" : null, title: x.task }, x === t ? x.task : String(x.n).padStart(2, "0"))));
+  const header = head([["Plan a communication", "#/"], [t.task]], "Topic " + t.n + " of 5 · " + t.name, TOPIC_ICON[t.n], t.task,
+    t.summary + " Follow the four steps below.", sw);
+  const steps = h("nav", { class: "steps", "aria-label": "Steps" }, [["who", "1 · Who carries it"], ["where", "2 · Where to publish"], ["check", "3 · Before you activate"], ["measure", "4 · Did it work?"]].map(([id, l]) =>
+    h("a", { href: "#/plan/" + slug + "?s=" + id }, l)));
+
+  const max = Math.max(...P.bars.data.map(d => d[1]));
+  const s1 = h("section", { id: "who", class: "stepsec" }, stepHead(1, "Who carries it", M.title),
+    h("div", { class: "grid g4" }, M.outlets.map(o => h("div", { class: "card outlet" },
+      h("h3", null, o.name), h("div", null, h("span", { class: "pill t-" + o.tier, title: TIER_HELP[o.tier] }, o.role.toUpperCase())), h("div", { class: "cond" }, o.cond),
+      h("div", { class: "why" }, o.why), h("div", { class: "foot" }, o.foot),
+      h("a", { class: "arrowlink dirlink", href: "#/directory?id=" + o.dir }, "Contact & details ", ico("arrow"))))),
+    legend(), M.warn ? note(M.warn.label, M.warn.text, true) : null,
+    more("Why these outlets", h("p", null, M.sub), rule("Media job", M.job), h("div", { class: "src" }, M.sources)));
+
+  const s2 = h("section", { id: "where", class: "stepsec" }, stepHead(2, "Where to publish", P.title),
+    h("div", null,
+      h("div", { class: "ptable" }, h("div", { class: "phead" }, h("span", null, "Platform"), h("span", null, "Job"), h("span", null, "Best format"), h("span", null, "Own / monitor / publish")),
+        P.rows.map(r => h("div", { class: "prow" }, h("a", { class: "p", href: "#/platforms?p=" + platKey(r.p), title: "General rules for " + r.p }, iconBox(r.icon, "navy", true), r.p), h("span", null, r.job), h("span", { class: "fmt" }, r.fmt), h("span", { class: "omp" }, r.omp)))),
+      note(P.note.label, P.note.text)),
+    more("More detail: platform job and conversation volume", rule("Platform job", P.job),
+      h("div", { class: "volume", style: "max-width:520px" }, h("h4", null, "CONVERSATION VOLUME"), h("p", null, P.bars.title),
+        P.bars.data.map(([l, v]) => h("div", { class: "bar" }, h("span", null, l), h("span", { class: "tr" }, h("span", { class: "fill", style: "width:" + Math.max(2, 100 * v / max) + "%" }), h("span", { class: "v" }, v.toLocaleString("en-GB"))))),
+        h("small", null, "Volume describes conversation; it does not set priority.")), h("div", { class: "src" }, "Evidence cue: " + P.cue)));
+
+  const C = A.carrier, R = A.relationships;
+  const state = h("div", { class: "gatestate no" }, "Tick all four before you approach a carrier.");
+  const boxes = C.gate.map(g => h("label", null, h("input", { type: "checkbox", onchange: upd }), h("span", null, g)));
+  function upd() { const all = boxes.every(b => b.querySelector("input").checked); state.className = "gatestate " + (all ? "yes" : "no"); state.textContent = all ? "Ready: the carrier passes the exclusion gate." : "Tick all four before you approach a carrier."; }
+  const s3 = h("section", { id: "check", class: "stepsec" }, stepHead(3, "Before you activate", "Tick the four checks before approaching any outlet or contact."),
+    h("div", null,
+      h("div", { class: "gate", style: "max-width:560px" }, h("div", { class: "label", style: "color:var(--pink);margin-top:0" }, "Do not activate without"), boxes, state,
+        h("a", { class: "arrowlink", href: "#/activation/carrier-selection", style: "color:var(--pink);margin-top:12px;font-size:14px" }, "Full carrier selection criteria ", ico("arrow"))),
+      more("How to manage the relationship (4 stages)", rule("Relationship rule", R.rule),
+        h("div", { class: "grid g2" }, R.stages.map((s, i) => h("div", { class: "card", style: "padding:16px 18px" },
+          h("div", { class: "eyebrow" }, (i + 1) + " · " + s.t), h("div", { style: "font-size:14.5px" }, s.q), h("div", { class: "muted", style: "font-size:13.5px;margin-top:6px" }, "Control: " + s.ctrl)))))));
+
+  const s4 = h("section", { id: "measure", class: "stepsec" }, stepHead(4, "Did it work?", "Look for these signals after activation."),
+    M.activate ? h("div", { class: "actsig", style: "margin:0 0 14px" }, h("div", { class: "a" }, h("b", null, "ACTIVATE WHEN"), M.activate), h("div", { class: "s" }, h("b", null, "SIGNAL"), M.signal)) : null,
+    h("div", { class: "card checks" }, D.operating.signals.map(s => h("div", { class: "chk" }, h("span", { class: "icon pink sm" }, ico("check")), h("div", null, h("b", null, s.t), " — ", h("span", { class: "muted" }, s.d))))),
+    note("Learning signal", R.signal));
+
+  const i = TN.indexOf(t), next = TN[(i + 1) % TN.length];
+  const end = h("div", { style: "display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px" },
+    h("a", { class: "btn ghost", href: "#/" }, "Choose another topic"), h("a", { class: "btn ghost", href: "#/plan/" + next.slug }, "Next topic: " + next.task + " ", ico("arrow")));
+  return [header, h("main", null, h("div", { class: "in" }, steps, s1, s2, s3, s4, end))];
+}
+
+// ---------- platforms: general rules + use per topic ----------
+const PLATS = [
+  ["website", "Website & search", "web", ["Website + Search", "Evidence hub + Search", "Supplier / jobs pages"]],
+  ["facebook", "Facebook", "facebook", ["Facebook"]], ["linkedin", "LinkedIn", "linkedin", ["LinkedIn"]], ["instagram", "Instagram", "instagram", ["Instagram"]],
+  ["x", "X", "x", ["X"]], ["youtube", "YouTube", "youtube", ["YouTube"]], ["tiktok", "TikTok", "tiktok", ["TikTok"]], ["email", "Email & direct briefing", "email", ["Email", "Direct briefing / Email"]]];
+function platKey(name) { const p = PLATS.find(x => x[3].includes(name)); return p ? p[0] : "website"; }
+function pagePlatforms(params) {
+  const R = D.routeTerms, PC = D.platformControl, focus = params.get("p");
+  const header = head([["Plan a communication", "#/"], ["Platforms"]], "Platforms", "layers", PC.title, PC.lede,
+    h("div", { class: "tswitch" }, PLATS.map(([k, l]) => h("a", { href: "#/platforms?p=" + k, class: k === focus ? "on" : null }, l))));
+  const terms = sec("terms", "Platform, format and distribution are three different decisions", R.lede,
+    h("div", { class: "grid g3" }, R.cols.map(c => h("div", { class: "card" }, h("div", { class: "eyebrow" }, c.k.toUpperCase() + " · " + c.t), h("div", { class: "muted", style: "font-size:14px;margin-bottom:8px" }, c.q),
+      h("div", { style: "font-size:14px" }, c.items.join(" · ")), h("div", { class: "muted", style: "font-size:13.5px;font-style:italic;margin-top:8px" }, c.rule)))),
+    note("Example", R.example, true));
+  const cards = PLATS.map(([k, label, icon, names]) => {
+    const gen = PC.platforms.find(p => p.p === label);
+    const uses = [];
+    TN.forEach(t => t.platforms.rows.filter(r => names.includes(r.p)).forEach(r => uses.push([t, r])));
+    return h("article", { class: "platcard" + (k === focus ? " hl" : ""), id: "p-" + k },
+      h("div", { class: "pc-head" }, iconBox(icon, "navy"), h("h3", null, label),
+        gen ? h("span", { class: "pill " + (gen.publish === "Selective" ? "t-support" : "t-cond") }, "Publish: " + gen.publish) : null),
+      gen ? h("div", { class: "pc-gen" }, h("div", null, h("div", { class: "label", style: "margin-top:0" }, "General job"), gen.job), h("div", null, h("div", { class: "label", style: "margin-top:0" }, "Best format"), gen.fmt)) : null,
+      uses.length ? h("details", { class: "more", open: k === focus ? "" : null }, h("summary", null, "How each topic uses " + label + " (" + uses.length + ")"),
+        h("div", { class: "uses" }, uses.map(([t, r]) => h("a", { class: "use", href: "#/plan/" + t.slug + "?s=where" },
+          h("span", { class: "ut" }, t.task), h("span", null, r.job), h("span", { class: "fmt" }, r.fmt), h("span", { class: "omp" }, r.omp))))) :
+        h("div", { class: "muted", style: "font-size:14px;margin-top:10px" }, "Not part of any topic route; use only when Eneus has a defined audience need."));
+  });
+  if (focus) setTimeout(() => document.getElementById("p-" + focus)?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+  return [header, h("main", null, h("div", { class: "in" }, rule("Rule for every platform", "Own, secure and verify where available every official account, even when silent. Publish only when the platform has a job for the topic."),
+    sec("platforms", "Platform by platform", "General rules, then how each topic uses the platform.", h("div", { class: "grid", style: "gap:14px" }, cards)),
+    note("Evidence cue", PC.cue), more("Platform, format and distribution: three different decisions", terms)))];
+}
+
+// ---------- how it works (reference hub) ----------
+function pageHow() {
+  const items = [
+    ["How to use this playbook", "Evidence-based, topic-led, shared by Eneus and its partners.", "#/basics", "compass"],
+    ["The activation system", "Select › Relate › Route › Learn, applied to every topic.", "#/activation/system", "nodes"],
+    ["Managing relationships", "Purpose, preparation, engagement and follow-up with every carrier.", "#/activation/relationships", "link"],
+    ["Carrier selection criteria", "The exclusion gate and the six weighted criteria.", "#/activation/carrier-selection", "users"],
+    ["Route builder", "Source, platform, format, distribution and learning.", "#/activation/route-builder", "route"],
+    ["Operating model", "Who decides what, and the signals that show a route works.", "#/operating-model", "chart"]];
+  return [head([["Plan a communication", "#/"], ["How it works"]], "Reference", "book", "How the playbook works", "The full method behind every route. You don’t need it to plan a communication—use it when you want the detail."),
+    h("main", null, h("div", { class: "in" }, h("div", { class: "grid g2" }, items.map(([t, d, href, ic]) => h("a", { class: "need", href }, iconBox(ic, "blush"), h("div", { class: "t" }, h("b", null, t), h("small", { style: "color:var(--muted)" }, d)), h("span", { class: "go" }, ico("arrow")))))))];
 }
 
 const ACT_PAGES = [["system", "Activation system", "nodes"], ["relationships", "Relationships", "link"], ["carrier-selection", "Carrier selection", "users"], ["route-builder", "Route builder", "route"]];
@@ -377,7 +477,7 @@ function actNav(cur) {
 function pageActivation(sub) {
   sub = sub || "system";
   const A = D.activation;
-  const crumbs = [["Start", "#/"], ["Activation rules", "#/activation"]];
+  const crumbs = [["Plan a communication", "#/"], ["How it works", "#/how-it-works"], ["Activation rules", "#/activation/system"]];
   if (sub === "system") {
     const S = A.system;
     return [head(crumbs, "Activation rules · Select › Relate › Route › Learn", "nodes", S.title, S.lede, actNav(sub)), h("main", null, h("div", { class: "in" },
@@ -432,25 +532,26 @@ function pageActivation(sub) {
           h("h3", null, s.t), h("div", { class: "ask" }, s.ask), h("div", { class: "muted", style: "font-size:14px;margin-bottom:12px" }, s.opts),
           h("div", { class: "ctrl", style: i === 4 ? "background:var(--navy2)" : "" }, s.ctrl))))),
       note("Gate", R.gate, true), h("div", { class: "src", style: "margin-bottom:30px" }, R.use),
-      sec("terms", "Platform, format and distribution are different decisions", null, h("a", { class: "arrowlink", href: "#/basics/route-terms" }, "See how to use the terms ", ico("arrow")))))];
+      sec("terms", "Platform, format and distribution are different decisions", null, h("a", { class: "arrowlink", href: "#/platforms?s=terms" }, "See how to use the terms ", ico("arrow")))))];
   }
   return pageNotFound();
 }
 
 function pageDirectory(params) {
   const type = params.get("type") || "all", scope = params.get("scope") || "all", terr = params.get("terr") || "all", q = params.get("q") || "", id = params.get("id");
-  const header = head([["Start", "#/"], ["Working directory"]], "Working directory", "book", "Find an outlet, journalist, institution or creator.",
+  const header = head([["Plan a communication", "#/"], ["Working directory"]], "Working directory", "book", "Find an outlet, journalist, institution or creator.",
     "Use the directory to identify relevant contacts and routes; validate each one locally before engagement.", checked());
   const TYPES = [["all", "All"], ["outlet", "Media outlets"], ["journalist", "Journalists"], ["institution", "Institutions"], ["creator", "Creators"]];
   const SCOPES = ["Local & regional", "Scottish", "Specialist & economic"];
   const set = (k, v) => { const p = new URLSearchParams(params); if (v === "all" || !v) p.delete(k); else p.set(k, v); p.delete("id"); if (k === "type" && v !== "outlet") p.delete("scope"); location.hash = "#/directory" + (p.toString() ? "?" + p : ""); };
   const input = h("input", { class: "dsearch", type: "search", placeholder: "Search names, outlets, topics…", value: q, "aria-label": "Search the directory" });
   let tmr; input.addEventListener("input", () => { clearTimeout(tmr); tmr = setTimeout(() => { list.replaceChildren(...render(input.value)); }, 150); });
+  const sel = (k, cur, opts, label) => { const s = h("select", { class: "dsel", "aria-label": label, onchange: e => set(k, e.target.value) }, opts.map(([v, l]) => { const o = h("option", { value: v }, l); if (v === cur) o.selected = true; return o; })); return s; };
   const filters = h("div", { class: "filters" },
-    h("div", { class: "row" }, h("span", null, "Type"), h("div", { class: "chips" }, TYPES.map(([k, l]) => h("button", { class: "chip" + (type === k ? " on" : ""), onclick: () => set("type", k) }, l)))),
-    type === "outlet" || type === "all" ? h("div", { class: "row" }, h("span", null, "Outlet scope"), h("div", { class: "chips" }, ["all"].concat(SCOPES).map(s => h("button", { class: "chip" + (scope === s ? " on" : ""), onclick: () => set("scope", s) }, s === "all" ? "Any" : s)))) : null,
-    h("div", { class: "row" }, h("span", null, "Territory"), h("div", { class: "chips" }, ["all"].concat(TN.map(t => String(t.n))).map(n => h("button", { class: "chip" + (terr === n ? " on" : ""), onclick: () => set("terr", n) }, n === "all" ? "Any" : n.padStart(2, "0") + " " + TN[n - 1].name)))),
-    h("div", { class: "row" }, h("span", null, "Search"), input));
+    h("div", { class: "row" }, h("div", { class: "chips" }, TYPES.map(([k, l]) => h("button", { class: "chip" + (type === k ? " on" : ""), onclick: () => set("type", k) }, l)))),
+    h("div", { class: "row" },
+      type === "outlet" || type === "all" ? sel("scope", scope, [["all", "Any outlet scope"]].concat(SCOPES.map(s => [s, s])), "Outlet scope") : null,
+      sel("terr", terr, [["all", "Any topic"]].concat(TN.map(t => [String(t.n), t.task])), "Topic"), input));
   const ruleText = type === "journalist" ? D.directoryRules.journalist : type === "institution" ? D.directoryRules.institution : type === "creator" ? D.directoryRules.creator : scope === "Scottish" ? D.directoryRules.outlet.scottish : scope === "Specialist & economic" ? D.directoryRules.outlet.specialist : D.directoryRules.outlet.local;
   const list = h("div", { class: "grid", style: "gap:10px" });
   function render(qq) {
@@ -463,7 +564,7 @@ function pageDirectory(params) {
     items.forEach(d => out.push(h("article", { class: "entry" + (d.id === id ? " hl" : ""), id: "e-" + d.id },
       h("div", null, h("div", { class: "type" }, labels[d.type] + " · " + d.scope), h("h3", null, d.name),
         d.links ? h("div", { class: "links" }, d.links.map(([l, u]) => safeUrl(u) ? h("a", { href: u, target: "_blank", rel: "noopener" }, l + " ↗") : h("span", null, l))) : null,
-        d.terr.length ? h("div", { class: "terrs" }, d.terr.map(n => h("a", { href: "#/territories/" + TN[n - 1].slug }, "In " + String(n).padStart(2, "0") + " " + TN[n - 1].name))) : null),
+        d.terr.length ? h("div", { class: "terrs" }, d.terr.map(n => h("a", { href: "#/plan/" + TN[n - 1].slug }, "Topic: " + TN[n - 1].task))) : null),
       h("div", null, h("div", { class: "label", style: "margin-top:0" }, d.type === "journalist" ? "Outlet" : d.type === "creator" ? "Platforms / scale" : "Channels + social"), h("div", { class: "muted", style: "font-size:14px;margin-bottom:8px" }, d.channels),
         h("div", { class: "fp" }, d.footprint), d.src ? h("div", { class: "src", style: "margin-top:4px" }, "Source: " + d.src) : null),
       h("div", null, h("div", { class: "label", style: "margin-top:0" }, d.type === "outlet" ? "Why / when" : "Use"), h("div", null, d.when)))));
@@ -478,7 +579,7 @@ function pageDirectory(params) {
 function pageOperating() {
   const O = D.operating;
   const chain = h("div", { class: "tswitch" }, O.chain.map((c, i) => h("span", { style: "display:flex;align-items:center;gap:6px;border-radius:999px;padding:6px 14px;font-size:13.5px;background:" + (i === 4 ? "var(--pink)" : "var(--navy2)") + ";color:#fff" }, c)));
-  return [head([["Start", "#/"], ["Operating model"]], "Operating model · Roles & learning", "chart", O.title, O.lede, chain), h("main", null, h("div", { class: "in" },
+  return [head([["Plan a communication", "#/"], ["Operating model"]], "Operating model · Roles & learning", "chart", O.title, O.lede, chain), h("main", null, h("div", { class: "in" },
     h("div", { class: "split", style: "grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)" },
       sec("who-decides", "Who decides what", "Decision sequence.",
         h("div", { class: "grid", style: "gap:10px" }, O.sequence.map((s, i) => h("div", { class: "card", style: "display:flex;gap:16px" },
@@ -491,7 +592,7 @@ function pageOperating() {
 }
 
 function pageBasics(sub) {
-  const crumbs = [["Start", "#/"], ["Basics", "#/basics"]];
+  const crumbs = [["Plan a communication", "#/"], ["Basics", "#/basics"]];
   const nav = h("div", { class: "tswitch" }, [["how-to-use", "How to use"], ["platform-control", "Platform control"], ["route-terms", "Platform, format & distribution"]].map(([k, l]) => h("a", { href: "#/basics/" + k, class: (sub || "how-to-use") === k ? "on" : null }, l)));
   if (sub === "platform-control") {
     const P = D.platformControl;
@@ -502,7 +603,7 @@ function pageBasics(sub) {
           h("div", { class: "label" }, "Job"), h("div", null, p.job),
           h("div", { class: "label" }, "Publish"), h("div", null, h("span", { class: "pill " + (p.publish === "Selective" ? "t-support" : "t-cond") }, p.publish)),
           h("div", { class: "label" }, "Best format"), h("div", { class: "muted", style: "font-size:14px" }, p.fmt))))),
-      note("Evidence cue", P.cue), h("p", { style: "margin-top:20px" }, h("a", { class: "arrowlink", href: "#/territories" }, "See each territory’s platform playcard ", ico("arrow")))))];
+      note("Evidence cue", P.cue), h("p", { style: "margin-top:20px" }, h("a", { class: "arrowlink", href: "#/platforms" }, "See how each topic uses each platform ", ico("arrow")))))];
   }
   if (sub === "route-terms") {
     const R = D.routeTerms;
@@ -521,7 +622,7 @@ function pageBasics(sub) {
     h("p", { style: "margin-top:24px" }, h("a", { class: "btn pink", href: "#/" }, "Find the tool you need ", ico("arrow")))))];
 }
 
-function pageNotFound() { return [head([["Start", "#/"]], "Not found", "warn", "This page doesn’t exist.", null), h("main", null, h("div", { class: "in" }, h("a", { class: "btn pink", href: "#/" }, "Back to start")))]; }
+function pageNotFound() { return [head([["Plan a communication", "#/"]], "Not found", "warn", "This page doesn’t exist.", null), h("main", null, h("div", { class: "in" }, h("a", { class: "btn pink", href: "#/" }, "Back to start")))]; }
 
 // ---------- search ----------
 const INDEX = [];
@@ -529,12 +630,12 @@ const INDEX = [];
   const add = (title, where, href, text) => INDEX.push({ title, where, href, text: (title + " " + text).toLowerCase() });
   D.needs.forEach(n => add(n.tool, "Start · I need to…", n.href, n.need + " " + n.covers));
   TN.forEach(t => {
-    const base = "#/territories/" + t.slug;
-    add(String(t.n).padStart(2, "0") + " " + t.name, "Territory", base, [t.job, t.summary, t.task, t.distJob].join(" "));
-    add(t.media.title, "Territory " + t.n + " · Media", base + "/media", [t.media.sub, t.media.job, t.media.warn ? t.media.warn.text : "", t.media.activate || ""].join(" "));
-    t.media.outlets.forEach(o => add(o.name, "Territory " + t.n + " · " + t.name + " · Media", base + "/media", [o.why, o.cond, o.role, o.foot].join(" ")));
-    add(t.platforms.title, "Territory " + t.n + " · Platforms", base + "/platforms", [t.platforms.sub, t.platforms.job, t.platforms.note.text].join(" "));
-    t.platforms.rows.forEach(r => add(r.p + " in " + t.name, "Territory " + t.n + " · Platforms", base + "/platforms", [r.job, r.fmt, r.omp].join(" ")));
+    const base = "#/plan/" + t.slug;
+    add(t.task, "Topic route", base, [t.name, t.job, t.summary, t.distJob].join(" "));
+    add(t.media.title, t.task + " · Who carries it", base + "?s=who", [t.media.sub, t.media.job, t.media.warn ? t.media.warn.text : "", t.media.activate || ""].join(" "));
+    t.media.outlets.forEach(o => add(o.name, t.task + " · Who carries it", base + "?s=who", [o.why, o.cond, o.role, o.foot].join(" ")));
+    add(t.platforms.title, t.task + " · Where to publish", base + "?s=where", [t.platforms.sub, t.platforms.job, t.platforms.note.text].join(" "));
+    t.platforms.rows.forEach(r => add(r.p + " · " + t.task, "Where to publish", base + "?s=where", [r.job, r.fmt, r.omp].join(" ")));
   });
   const A = D.activation;
   A.system.steps.forEach(s => add(s.t, "Activation system", "#/activation/system", [s.controls, s.when, s.out].join(" ")));
@@ -542,7 +643,7 @@ const INDEX = [];
   A.carrier.criteria.forEach(c => add(c.c + " (" + c.w + "%)", "Activation · Carrier selection", "#/activation/carrier-selection", c.q + " " + c.cls.join(" ")));
   A.route.steps.forEach(s => add(s.t, "Activation · Route builder", "#/activation/route-builder", [s.ask, s.opts, s.ctrl].join(" ")));
   D.directory.forEach(d => add(d.name, "Directory · " + d.scope, "#/directory?id=" + d.id + (d.type !== "outlet" ? "&type=" + d.type : ""), [d.channels, d.footprint, d.when].join(" ")));
-  D.platformControl.platforms.forEach(p => add(p.p + " account", "Basics · Platform control", "#/basics/platform-control", [p.job, p.publish, p.fmt].join(" ")));
+  D.platformControl.platforms.forEach(p => add(p.p, "Platforms", "#/platforms?p=" + platKey(p.p), [p.job, p.publish, p.fmt].join(" ")));
   D.operating.sequence.forEach(s => add(s.t, "Operating model", "#/operating-model", s.d));
   D.operating.signals.forEach(s => add(s.t, "Operating model · Learning signals", "#/operating-model", s.d));
 })();
@@ -577,9 +678,12 @@ function route() {
   const params = new URLSearchParams(qs || "");
   const parts = path.split("/").filter(Boolean);
   currentRoute = "#/" + parts.join("/");
-  let view, key = parts[0] || "home";
+  let view, key = ({ plan: "home", activation: "how", "operating-model": "how", basics: "how", "how-it-works": "how" })[parts[0]] || parts[0] || "home";
+  if (parts[0] === "territories") { location.replace(parts[1] ? "#/plan/" + parts[1] : "#/"); return; }
   if (!parts.length) view = pageHome();
-  else if (parts[0] === "territories") view = parts[1] ? pageTerritory(parts[1], parts[2]) : pageTerritories();
+  else if (parts[0] === "plan") view = parts[1] ? pageRoadmap(parts[1]) : pageHome();
+  else if (parts[0] === "platforms") view = pagePlatforms(params);
+  else if (parts[0] === "how-it-works") view = pageHow();
   else if (parts[0] === "activation") view = pageActivation(parts[1]);
   else if (parts[0] === "directory") view = pageDirectory(params);
   else if (parts[0] === "operating-model") view = pageOperating();
@@ -600,8 +704,10 @@ function focusSearch() {
   else document.querySelector(".bigsearch input")?.focus();
 }
 document.getElementById("searchbtn").onclick = focusSearch;
+document.getElementById("guidebtn").onclick = () => openGuide(false);
 document.addEventListener("keydown", e => { if (e.key === "/" && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); focusSearch(); } });
 route();
+maybeFirstVisit();
 }
 </script>
 </body>

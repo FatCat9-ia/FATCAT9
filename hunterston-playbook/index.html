@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Hunterston Communication Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --bg:#F6F4F1;--surface:#fff;--surface2:#EDE9E3;--ink:#15233A;--muted:#5C5B63;--meta:#8A8A93;--line:#E0DBD4;
+  --navy:#15233A;--navy2:#1F3050;--navy3:#2A3E63;--pink:#F43098;--pinkInk:#C21874;--blush:#FCE4F0;--on:#F5F5F7;--on2:#C4C4CC;
+  --r:18px;--max:1240px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 15.5px/1.6 "Google Sans Flex",Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--pinkInk)}
+button,input,select{font:inherit;color:inherit}
+svg{width:1em;height:1em;vertical-align:-.125em;flex:none}
+.in{max-width:var(--max);margin:0 auto;padding-inline:max(4vw,16px)}
+:focus-visible{outline:2px solid var(--pink);outline-offset:2px;border-radius:6px}
+
+/* nav */
+.nav{background:var(--navy);color:var(--on);position:sticky;top:0;z-index:20}
+.nav .in{display:flex;align-items:center;gap:6px;height:62px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--on);text-decoration:none;margin-right:14px}
+.brand img{height:18px;display:block}
+.brand span{font-size:13px;color:var(--on2);border-left:1px solid var(--navy3);padding-left:12px;white-space:nowrap}
+.navlinks{display:flex;gap:2px;flex:1}
+.navlinks a{color:var(--on2);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:10px;white-space:nowrap}
+.navlinks a:hover{color:var(--on)}
+.navlinks a.on{background:var(--navy2);color:var(--on)}
+.searchbtn{display:flex;align-items:center;gap:8px;background:var(--navy2);border:0;border-radius:999px;padding:9px 16px;color:var(--on2);cursor:pointer;font-size:14px}
+.searchbtn kbd{font:inherit;font-size:11px;border:1px solid var(--navy3);border-radius:5px;padding:0 5px}
+.menubtn{display:none;background:none;border:0;color:var(--on);font-size:20px;cursor:pointer;padding:8px}
+
+/* page header */
+.head{background:var(--navy);color:var(--on);position:relative;overflow:hidden;padding:26px 0 40px}
+.head::after{content:"";position:absolute;right:max(3vw,10px);top:50%;transform:translateY(-50%);width:clamp(120px,15vw,200px);aspect-ratio:620/650;background:url(cat.png) center/contain no-repeat;opacity:.07;pointer-events:none}
+.crumbs{font-size:13px;color:var(--on2);display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.crumbs a{color:var(--on2);text-decoration:none}.crumbs a:hover{color:var(--on)}
+.kicker{display:flex;align-items:center;gap:8px;color:var(--pink);font-size:13.5px;margin-bottom:8px}
+.kicker i{width:24px;height:24px;border-radius:7px;background:var(--pink);display:grid;place-items:center;color:#fff;font-size:12px;font-style:normal}
+h1{font-weight:500;font-size:clamp(26px,3vw,36px);line-height:1.15;margin:0 0 8px;letter-spacing:-.01em;max-width:900px;text-wrap:balance}
+.lede{color:var(--on2);font-size:16px;max-width:760px;margin:0}
+.checked{display:inline-flex;gap:8px;align-items:center;margin-top:16px;font-size:12.5px;color:var(--on2);background:var(--navy2);border-radius:999px;padding:4px 12px}
+.checked b{color:var(--pink);font-weight:500}
+
+main .in{padding-top:28px;padding-bottom:70px}
+section{margin-bottom:34px}
+h2{font-weight:500;font-size:21px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+h2 .anchor{opacity:0;border:0;background:none;color:var(--meta);cursor:pointer;font-size:14px;padding:4px}
+section:hover h2 .anchor,h2 .anchor:focus{opacity:1}
+.sub{color:var(--muted);margin:0 0 16px;max-width:820px}
+.eyebrow{font-size:12.5px;color:var(--pinkInk);font-weight:500;margin-bottom:6px}
+.card{background:var(--surface);border-radius:var(--r);padding:20px 22px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g5{grid-template-columns:repeat(5,minmax(0,1fr))}.g6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.rule{background:var(--navy);color:var(--on);border-radius:14px;padding:14px 20px;display:flex;gap:18px;align-items:baseline;margin-bottom:18px}
+.rule b{color:var(--pink);font-weight:500;font-size:12.5px;white-space:nowrap;letter-spacing:.04em;flex:none}
+.note{background:var(--blush);border-radius:14px;padding:12px 18px;display:flex;gap:14px;align-items:baseline;margin-top:14px;font-size:14.5px}
+.note b{color:var(--pinkInk);font-weight:500;font-size:12.5px;white-space:nowrap;letter-spacing:.04em;flex:none}
+.note.dark{background:var(--navy);color:var(--on)}.note.dark b{color:var(--pink)}
+.src{font-size:12.5px;color:var(--meta);margin-top:10px}
+.icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:18px;flex:none}
+.icon.pink{background:var(--pink);color:#fff}.icon.blush{background:var(--blush);color:var(--pinkInk)}.icon.navy{background:var(--navy);color:#fff}
+.icon.sm{width:32px;height:32px;border-radius:50%;font-size:14px}
+.num{font-size:28px;font-weight:500;color:#D9D4CC;line-height:1}
+.label{font-size:11.5px;color:var(--pinkInk);font-weight:500;letter-spacing:.05em;text-transform:uppercase;margin:12px 0 2px}
+.muted{color:var(--muted)}
+.pill{display:inline-flex;align-items:center;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:500;white-space:nowrap}
+.t-lead{background:var(--pink);color:#fff}.t-support{background:var(--blush);color:var(--pinkInk)}.t-cond{background:var(--surface2);color:var(--muted)}.t-esc{background:var(--navy);color:#fff}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:12px 0 0}
+.legend span{display:flex;align-items:center;gap:6px}.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.arrowlink{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:500;color:var(--pinkInk)}
+.arrowlink:hover{gap:9px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:500;cursor:pointer;text-decoration:none}
+.btn.pink{background:var(--pink);color:#fff}.btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;text-decoration:none;color:var(--ink)}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chip:hover{border-color:var(--pink)}
+
+/* home */
+.hero{background:var(--navy);color:var(--on);position:relative;overflow:hidden;padding:44px 0 92px}
+.hero::after{content:"";position:absolute;right:max(3vw,10px);top:46%;transform:translateY(-50%);width:clamp(150px,20vw,270px);aspect-ratio:620/650;background:url(cat.png) center/contain no-repeat;opacity:.07}
+.hero h1{font-size:clamp(30px,3.6vw,44px)}
+.bigsearch{position:relative;margin:-58px 0 30px;z-index:2}
+.bigsearch input{width:100%;padding:18px 20px 18px 54px;border:1px solid var(--line);border-radius:16px;background:var(--surface);font-size:17px;font-weight:300;outline:none;box-shadow:0 10px 30px rgba(21,35,58,.12)}
+.bigsearch input:focus{border-color:var(--pink);box-shadow:0 0 0 4px var(--blush)}
+.bigsearch>span{position:absolute;left:20px;top:19px;color:var(--meta);font-size:18px}
+.results{position:absolute;left:0;right:0;top:100%;margin-top:6px;background:var(--surface);border-radius:14px;box-shadow:0 18px 40px rgba(21,35,58,.18);max-height:420px;overflow:auto;z-index:30}
+.results a{display:block;padding:12px 18px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}
+.results a:hover,.results a.sel{background:var(--bg)}
+.results small{display:block;color:var(--pinkInk);font-size:12px}
+.results mark{background:var(--blush);color:var(--pinkInk);border-radius:3px;padding:0 2px}
+.results .none{padding:16px 18px;color:var(--muted)}
+.need{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);background:var(--surface);border-radius:14px;padding:14px 18px;transition:transform .12s}
+.need:hover{transform:translateY(-2px)}
+.need .t{flex:1}.need .t b{display:block;font-weight:400;font-size:15.5px}.need .t small{color:var(--pinkInk);font-size:13px}
+.need .go{color:var(--pink)}
+.trow{display:grid;grid-template-columns:minmax(0,1.2fr) 320px minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:center;background:var(--surface);border-radius:14px;padding:12px 16px;text-decoration:none;color:var(--ink)}
+.trow:hover{box-shadow:0 0 0 2px var(--blush)}
+.trow .terr{justify-self:start;display:flex;align-items:center;gap:10px;background:var(--navy);color:#fff;border-radius:999px;padding:6px 14px 6px 6px;font-size:13.5px;font-weight:500}
+.trow .terr .icon{width:28px;height:28px;font-size:12px}
+.trow .job{color:var(--muted);font-size:14px}
+.colhead{display:grid;grid-template-columns:minmax(0,1.2fr) 320px minmax(0,1.3fr) minmax(0,1fr);gap:14px;font-size:11.5px;color:var(--meta);letter-spacing:.06em;text-transform:uppercase;padding:0 16px 6px}
+
+/* territories */
+.tswitch{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
+.tswitch a{display:flex;align-items:center;gap:8px;border-radius:999px;padding:6px 14px;font-size:13.5px;text-decoration:none;color:var(--on2);background:var(--navy2)}
+.tswitch a.on{background:var(--pink);color:#fff}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:20px;position:sticky;top:62px;background:var(--bg);z-index:5;padding-top:8px}
+.tabs a{padding:12px 16px;text-decoration:none;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;display:flex;gap:8px;align-items:center;font-size:15px}
+.tabs a.on{color:var(--ink);border-bottom-color:var(--pink);font-weight:500}
+.tabs a small{font-size:12px;color:var(--meta);font-weight:400}
+.outlet{display:flex;flex-direction:column;gap:8px}
+.outlet h3{font-weight:500;font-size:16px;margin:0;line-height:1.3}
+.outlet .cond{font-size:13.5px;color:var(--muted)}
+.outlet .why{font-size:14.5px}
+.foot{background:var(--bg);border-radius:10px;padding:8px 12px;font-size:12.5px;color:var(--muted);margin-top:auto}
+.dirlink{font-size:13px}
+.actsig{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.actsig div{border-radius:14px;padding:14px 18px}
+.actsig .a{background:var(--navy);color:var(--on)}.actsig .s{background:var(--blush)}
+.actsig b{display:block;font-size:12px;letter-spacing:.06em;font-weight:500}
+.actsig .a b{color:var(--pink)}.actsig .s b{color:var(--pinkInk)}
+.ptable{display:flex;flex-direction:column;gap:8px}
+.prow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,1.3fr);gap:16px;align-items:center;background:var(--surface);border-radius:14px;padding:12px 16px}
+.prow .p{display:flex;align-items:center;gap:10px;font-weight:500}
+.prow .fmt{color:var(--pinkInk);font-size:14px}
+.prow .omp{color:var(--muted);font-size:13.5px}
+.phead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,1.3fr);gap:16px;font-size:11.5px;color:var(--meta);letter-spacing:.06em;text-transform:uppercase;padding:0 16px}
+.split{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);gap:16px;align-items:start}
+.volume{background:var(--navy);color:var(--on);border-radius:var(--r);padding:20px}
+.volume h4{margin:0;font-size:12px;letter-spacing:.06em;color:var(--pink);font-weight:500}
+.volume p{margin:2px 0 14px;color:var(--on2);font-size:13.5px}
+.bar{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:center;font-size:13px;margin-bottom:8px}
+.bar .tr{display:flex;align-items:center;gap:8px}
+.bar .fill{height:10px;border-radius:5px;background:var(--pink);min-width:4px}
+.bar .v{color:var(--on2);font-size:12.5px}
+.volume small{display:block;color:#8C94A3;font-size:12px;margin-top:12px}
+
+/* flows */
+.flow{display:grid;gap:0;align-items:stretch}
+.flow>.step{position:relative}
+.flow>.step:not(:last-child)::after{content:"";position:absolute;right:-13px;top:50%;width:12px;height:12px;border-top:2px solid var(--pink);border-right:2px solid var(--pink);transform:translateY(-50%) rotate(45deg);z-index:2}
+.flow.c4{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:22px}.flow.c5{grid-template-columns:repeat(5,minmax(0,1fr));column-gap:22px}.flow.c3{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:22px}
+.step{display:flex;flex-direction:column}
+.step .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.step h3{margin:0;font-weight:500;font-size:16.5px}
+.step .out{background:var(--blush);border-radius:10px;padding:10px 12px;margin-top:auto;font-size:13.5px}
+.step .out b{color:var(--pinkInk);font-size:11.5px;letter-spacing:.06em;font-weight:500;margin-right:6px}
+.step.dark{background:var(--navy);color:var(--on)}.step.dark .muted{color:var(--on2)}
+.step .ask{color:var(--pinkInk);font-style:italic;margin:4px 0 8px}
+.ctrl{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:13px;margin-top:auto}
+.status{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.status span{border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:500}
+.timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;position:relative;padding-top:52px}
+.timeline::before{content:"";position:absolute;top:18px;left:12%;right:12%;height:2px;background:var(--pink)}
+.timeline .card{position:relative}
+.timeline .dot{position:absolute;top:-52px;left:50%;transform:translateX(-50%);width:36px;height:36px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-weight:500}
+.gate{background:var(--navy);color:var(--on);border-radius:var(--r);padding:22px}
+.gate label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer;color:var(--on2)}
+.gate input{accent-color:var(--pink);width:18px;height:18px;margin-top:2px}
+.gatestate{margin-top:12px;border-radius:12px;padding:10px 14px;font-size:14px}
+.gatestate.no{background:var(--navy2);color:var(--on2)}.gatestate.yes{background:var(--pink);color:#fff}
+.crit{display:grid;grid-template-columns:minmax(0,1.1fr) 160px minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:center;background:var(--surface);border-radius:14px;padding:12px 16px}
+.crit .w{display:flex;align-items:center;gap:10px}
+.crit .track{flex:1;height:10px;background:var(--surface2);border-radius:5px;overflow:hidden}.crit .track i{display:block;height:100%;background:var(--pink)}
+.crit .w b{color:var(--pinkInk);font-weight:500;width:36px}
+.crit .cls{display:flex;gap:4px;flex-wrap:wrap}
+.crit .cls span{font-size:11.5px;background:var(--bg);border-radius:999px;padding:2px 8px;color:var(--muted)}
+
+/* directory */
+.filters{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
+.filters .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.filters .row>span{font-size:12px;color:var(--meta);letter-spacing:.06em;text-transform:uppercase;width:104px;flex:none}
+.dsearch{flex:1;min-width:220px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:15px}
+.entry{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.3fr) minmax(0,1.3fr);gap:18px;align-items:start;background:var(--surface);border-radius:14px;padding:16px 18px;scroll-margin-top:90px}
+.entry.hl{box-shadow:0 0 0 3px var(--pink)}
+.entry h3{margin:0 0 4px;font-weight:500;font-size:16px}
+.entry .type{font-size:12px;color:var(--pinkInk)}
+.entry .fp{background:var(--blush);border-radius:10px;padding:8px 12px;font-size:13.5px}
+.entry .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:13.5px}
+.entry .terrs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.entry .terrs a{font-size:12px;background:var(--surface2);color:var(--muted);border-radius:999px;padding:2px 9px;text-decoration:none}
+.entry .terrs a:hover{background:var(--blush);color:var(--pinkInk)}
+.count{font-size:14px;color:var(--muted);margin-bottom:10px}
+
+footer.site{background:var(--navy);color:var(--on2);font-size:13px;padding:26px 0}
+footer.site .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer.site a{color:var(--on2)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
+.toast.show{opacity:1}
+
+@media (max-width:1000px){
+  .g5,.g6{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow.c4,.flow.c5{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}.flow>.step::after{display:none}
+  .split{grid-template-columns:1fr}
+  .navlinks{display:none;position:absolute;top:62px;left:0;right:0;background:var(--navy);flex-direction:column;padding:10px max(4vw,16px)}
+  .navlinks.open{display:flex}.menubtn{display:block}
+  .brand span{display:none}
+}
+@media (max-width:700px){
+  .g2,.g3,.g4,.g5,.g6,.flow.c3,.flow.c4,.flow.c5,.timeline,.actsig{grid-template-columns:1fr}
+  .timeline{padding-top:0}.timeline::before,.timeline .dot{display:none}
+  .trow,.colhead{grid-template-columns:1fr}.colhead{display:none}
+  .prow,.crit,.entry{grid-template-columns:1fr;gap:6px}.phead{display:none}
+  .rule,.note{flex-direction:column;gap:4px}
+  .searchbtn kbd{display:none}
+  .tabs a small{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="in">
+  <a class="brand" href="#/"><img src="logo-white.png" alt="FatCat9"><span>Hunterston Communication Playbook</span></a>
+  <div class="navlinks" id="navlinks">
+    <a href="#/" data-k="home">Start</a>
+    <a href="#/territories" data-k="territories">Territories</a>
+    <a href="#/activation" data-k="activation">Activation</a>
+    <a href="#/directory" data-k="directory">Directory</a>
+    <a href="#/operating-model" data-k="operating-model">Operating model</a>
+    <a href="#/basics" data-k="basics">Basics</a>
+  </div>
+  <button class="searchbtn" id="searchbtn" aria-label="Search the playbook"><span data-i="search"></span> Search <kbd>/</kbd></button>
+  <button class="menubtn" id="menubtn" aria-label="Open menu"><span data-i="menu"></span></button>
+</div></nav>
+<div id="app"></div>
+<footer class="site"><div class="in">
+  <div>Hunterston Communication Playbook · Prepared for Eneus Energy by FatCat9</div>
+  <div>Period covered: 1 July 2025 – 30 October 2026 · Data checked Nov 2026 · <a href="../hunterston-library/">Conversation Library</a> · <a href="../hunterston-recommendations/">Recommendations</a></div>
+</div></footer>
+<div class="toast" id="toast">Link copied</div>
+
+<script src="icons.js"></script>
+<script src="data.js"></script>
+<script>
+{
+const D = window.PB, I = window.ICONS;
+const app = document.getElementById("app");
+const TN = D.territories;
+
+// ---------- tiny DOM helpers (all data goes in as text) ----------
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  if (attrs) for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === "class") e.className = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v);
+  }
+  for (const c of kids.flat(Infinity)) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(String(c)));
+  return e;
+}
+function ico(name, cls) { const s = h("span", { class: cls || null, "aria-hidden": "true" }); s.innerHTML = I[name] || ""; return s; }
+function iconBox(name, kind, sm) { const s = ico(name, "icon " + kind + (sm ? " sm" : "")); return s; }
+const safeUrl = u => /^https?:\/\//i.test(u) ? u : null;
+document.querySelectorAll("[data-i]").forEach(e => e.innerHTML = I[e.dataset.i] || "");
+
+function toast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1600); }
+function copyLink(hash) {
+  const url = location.href.split("#")[0] + hash;
+  try { navigator.clipboard.writeText(url).then(() => toast("Link copied"), () => toast(url)); } catch (e) { toast(url); }
+}
+function sec(id, title, sub, ...body) {
+  const hash = currentRoute + "?s=" + id;
+  return h("section", { id },
+    h("h2", null, title, h("button", { class: "anchor", title: "Copy link to this section", "aria-label": "Copy link to " + title, onclick: () => copyLink(hash) }, ico("link"))),
+    sub ? h("p", { class: "sub" }, sub) : null, ...body);
+}
+function head(crumbs, kicker, kIcon, title, lede, extra) {
+  return h("header", { class: "head" }, h("div", { class: "in" },
+    h("div", { class: "crumbs" }, crumbs.map((c, i) => [i ? h("span", null, "›") : null, c[1] ? h("a", { href: c[1] }, c[0]) : h("span", null, c[0])])),
+    h("div", { class: "kicker" }, h("i", null, ico(kIcon)), kicker),
+    h("h1", null, title), lede ? h("p", { class: "lede" }, lede) : null, extra || null));
+}
+const checked = () => h("div", { class: "checked" }, ico("check"), "Data checked ", h("b", null, D.meta.checked), " · validate locally before use");
+const rule = (label, text) => h("div", { class: "rule" }, h("b", null, label.toUpperCase()), h("span", null, text));
+const note = (label, text, dark) => h("div", { class: "note" + (dark ? " dark" : "") }, h("b", null, label.toUpperCase()), h("span", null, text));
+const TIERS = { lead: "Lead route", support: "Supporting route", cond: "Conditional / validate first", esc: "Escalation only" };
+const tierColor = { lead: "var(--pink)", support: "#F7B5D6", cond: "#C9C3BA", esc: "var(--navy)" };
+const legend = () => h("div", { class: "legend" }, Object.entries(TIERS).map(([k, v]) => h("span", null, h("i", { style: "background:" + tierColor[k] }), v)));
+const dirById = Object.fromEntries(D.directory.map(d => [d.id, d]));
+
+// ---------- pages ----------
+function pageHome() {
+  const hero = h("header", { class: "hero" }, h("div", { class: "in" },
+    h("div", { class: "kicker" }, h("i", null, ico("book")), "Reference playbook for Eneus and its communication partners"),
+    h("h1", null, "Hunterston Communication Playbook"),
+    h("p", { class: "lede" }, D.meta.lede), checked()));
+  const search = searchBox(true);
+  const needs = sec("start-with-need", "I need to…", "Start with the decision; each tool opens the section that resolves it.",
+    h("div", { class: "grid g2" }, D.needs.map(n => h("a", { class: "need", href: n.href },
+      iconBox(n.icon, "blush"), h("div", { class: "t" }, h("b", null, n.need), h("small", null, n.tool + " · " + n.covers)), h("span", { class: "go" }, ico("arrow"))))));
+  const terr = sec("start-with-task", "The task is about…", "Start with the communication requirement—not with a platform or outlet.",
+    rule("Selector rule", D.selectorRule),
+    h("div", { class: "colhead" }, h("span", null, "When the task is about"), h("span", null, "Start with"), h("span", null, "Distribution job"), h("span", null, "")),
+    h("div", { class: "grid" }, TN.map(t => h("a", { class: "trow", href: "#/territories/" + t.slug },
+      h("span", { style: "font-size:15.5px" }, t.task),
+      h("span", { class: "terr" }, iconBox(t.icon, "pink", true), String(t.n).padStart(2, "0") + " · " + t.name),
+      h("span", { class: "job" }, t.distJob),
+      h("span", { class: "arrowlink", style: "justify-self:end" }, "Media & platforms ", ico("arrow"))))));
+  const quick = sec("directory-shortcuts", "Find a contact or outlet", "Named outlets, journalists, institutions and creators—validate each one locally before engagement.",
+    h("div", { class: "grid g4" }, [["outlet", "Media outlets", "newspaper"], ["journalist", "Journalists", "mic"], ["institution", "Institutions & validators", "building"], ["creator", "Creators & partners", "video"]].map(([k, l, ic]) =>
+      h("a", { class: "need", href: "#/directory?type=" + k }, iconBox(ic, "navy"), h("div", { class: "t" }, h("b", null, l), h("small", null, D.directory.filter(d => d.type === k).length + " entries")), h("span", { class: "go" }, ico("arrow"))))));
+  const how = sec("how-to-use", "How to use this playbook", "Built for Eneus and any agency, media partner or institution communicating about the Hunterston Data Centre.",
+    h("div", { class: "grid g3" }, D.howTo.map((x, i) => h("div", { class: "card" }, h("div", { class: "num" }, String(i + 1).padStart(2, "0")), h("h3", { style: "font-weight:500;margin:10px 0 6px;font-size:16.5px" }, x.t), h("div", { class: "muted" }, x.d)))));
+  return [hero, h("main", null, h("div", { class: "in" }, search, needs, terr, quick, how))];
+}
+
+function pageTerritories() {
+  const header = head([["Start", "#/"], ["Territories"]], "Territory playcards", "map", "Five playcards. One cross-territory system.",
+    "Use the territories to define the communication task; use the system to select the carrier, relationship, platform, format and distribution route.");
+  const body = h("div", { class: "in" },
+    rule("Common operating direction", D.commonDirection),
+    sec("territories", "Choose a territory", null,
+      h("div", { class: "grid g5" }, TN.map(t => h("a", { class: "card", href: "#/territories/" + t.slug, style: "text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:8px" },
+        h("div", { style: "display:flex;justify-content:space-between" }, iconBox(t.icon, "blush"), h("span", { class: "num" }, String(t.n).padStart(2, "0"))),
+        h("div", { class: "label", style: "margin:6px 0 0" }, t.name), h("div", { style: "font-weight:500;font-size:17px" }, t.job),
+        h("div", { class: "muted", style: "font-size:14px" }, t.summary), h("span", { class: "arrowlink", style: "margin-top:auto" }, "Open playcards ", ico("arrow")))))),
+    sec("system", "Cross-territory system: media, voices & distribution", "Apply across all five territories to select the carrier, manage the relationship and route information with appropriate controls.",
+      h("a", { class: "btn pink", href: "#/activation" }, "Open the activation rules ", ico("arrow"))),
+    sec("how-to-use-territories", "How to use the territories and system", "Each territory defines a distinct communication need. The cross-territory system then determines who carries the information and how it travels.",
+      h("div", { class: "flow c3" }, D.territoryHowTo.map((x, i) => h("div", { class: "card step" + (i === 2 ? " dark" : "") },
+        h("div", { class: "top" }, iconBox(["users", "route", "bolt"][i], i === 2 ? "pink" : "blush"), h("span", { class: "num", style: i === 2 ? "color:var(--pink)" : "" }, String(i + 1).padStart(2, "0"))),
+        h("h3", null, x.t), h("div", { class: "muted", style: "margin-top:6px" }, x.d))))));
+  return [header, h("main", null, body)];
+}
+
+function pageTerritory(slug, tab) {
+  const t = TN.find(x => x.slug === slug); if (!t) return pageNotFound();
+  tab = tab === "platforms" ? "platforms" : "media";
+  const M = t.media, P = t.platforms, C = tab === "media" ? M : P;
+  const sw = h("div", { class: "tswitch" }, TN.map(x => h("a", { href: "#/territories/" + x.slug + "/" + tab, class: x === t ? "on" : null }, String(x.n).padStart(2, "0") + (x === t ? " · " + x.name : ""))));
+  const header = head([["Start", "#/"], ["Territories", "#/territories"], [String(t.n).padStart(2, "0") + " " + t.name]],
+    "Territory " + t.n + " · " + t.job, t.icon, C.title, C.sub, sw);
+  const tabs = h("div", { class: "tabs", role: "tablist" },
+    h("a", { href: "#/territories/" + slug + "/media", class: tab === "media" ? "on" : null, role: "tab" }, ico("newspaper"), "Media outlets ", h("small", null, "who carries it")),
+    h("a", { href: "#/territories/" + slug + "/platforms", class: tab === "platforms" ? "on" : null, role: "tab" }, ico("layers"), "Platforms & formats ", h("small", null, "where · what · when")));
+  let content;
+  if (tab === "media") {
+    content = [rule("Media job", M.job),
+      sec("outlets", "Outlets for this territory", "Colour shows how readily each route should be used. Open an outlet for its full directory entry.",
+        h("div", { class: "grid g4" }, M.outlets.map(o => h("div", { class: "card outlet" },
+          h("h3", null, o.name), h("div", null, h("span", { class: "pill t-" + o.tier }, o.role.toUpperCase())), h("div", { class: "cond" }, o.cond),
+          h("div", { class: "why" }, o.why), h("div", { class: "foot" }, o.foot),
+          o.dir ? h("a", { class: "arrowlink dirlink", href: "#/directory?id=" + o.dir }, "Directory entry ", ico("arrow")) : null))), legend()),
+      M.activate ? h("div", { class: "actsig" }, h("div", { class: "a" }, h("b", null, "ACTIVATE"), M.activate), h("div", { class: "s" }, h("b", null, "SIGNAL"), M.signal)) : null,
+      M.warn ? note(M.warn.label, M.warn.text, true) : null,
+      h("div", { class: "src" }, M.sources)];
+  } else {
+    const max = Math.max(...P.bars.data.map(d => d[1]));
+    content = [rule("Platform job", P.job),
+      sec("platforms", "Platforms, jobs and formats", "Own every account; publish only where the platform has a job for this territory.",
+        h("div", { class: "split" },
+          h("div", { class: "ptable" }, h("div", { class: "phead" }, h("span", null, "Platform"), h("span", null, "Job"), h("span", null, "Best format"), h("span", null, "Own / monitor / publish")),
+            P.rows.map(r => h("div", { class: "prow" }, h("span", { class: "p" }, iconBox(r.icon, "navy", true), r.p), h("span", null, r.job), h("span", { class: "fmt" }, r.fmt), h("span", { class: "omp" }, r.omp)))),
+          h("aside", { class: "volume", "aria-label": "Conversation volume" }, h("h4", null, "CONVERSATION VOLUME"), h("p", null, P.bars.title),
+            P.bars.data.map(([l, v]) => h("div", { class: "bar" }, h("span", null, l), h("span", { class: "tr" }, h("span", { class: "fill", style: "width:" + Math.max(2, 100 * v / max) + "%" }), h("span", { class: "v" }, v.toLocaleString("en-GB"))))),
+            h("small", null, "Volume describes conversation; it does not set priority.")))),
+      note(P.note.label, P.note.text), h("div", { class: "src" }, "Evidence cue: " + P.cue)];
+  }
+  const nav = h("div", { style: "display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px" },
+    tab === "media" ? h("a", { class: "btn ghost", href: "#/territories/" + slug + "/platforms" }, "Next: platforms & formats ", ico("arrow")) : h("a", { class: "btn ghost", href: "#/territories/" + slug + "/media" }, "Back to media outlets"),
+    h("a", { class: "btn pink", href: "#/activation" }, "Then apply the activation rules ", ico("arrow")));
+  return [header, h("main", null, h("div", { class: "in" }, tabs, content, nav))];
+}
+
+const ACT_PAGES = [["system", "Activation system", "nodes"], ["relationships", "Relationships", "link"], ["carrier-selection", "Carrier selection", "users"], ["route-builder", "Route builder", "route"]];
+function actNav(cur) {
+  return h("div", { class: "tswitch" }, ACT_PAGES.map(([k, l], i) => h("a", { href: "#/activation/" + k, class: k === cur ? "on" : null }, (i + 1) + " · " + l)));
+}
+function pageActivation(sub) {
+  sub = sub || "system";
+  const A = D.activation;
+  const crumbs = [["Start", "#/"], ["Activation rules", "#/activation"]];
+  if (sub === "system") {
+    const S = A.system;
+    return [head(crumbs, "Activation rules · Select › Relate › Route › Learn", "nodes", S.title, S.lede, actNav(sub)), h("main", null, h("div", { class: "in" },
+      rule("System job", S.job),
+      sec("steps", "Four decisions, in order", "Open a step for its decision rules.",
+        h("div", { class: "flow c4" }, S.steps.map((s, i) => h("div", { class: "card step" },
+          h("div", { class: "top" }, iconBox(["users", "link", "route", "chart"][i], "pink"), h("span", { class: "num" }, i + 1)),
+          h("h3", null, s.t), h("div", { class: "label" }, "Controls"), h("div", null, s.controls),
+          h("div", { class: "label" }, "Activate when"), h("div", { style: "margin-bottom:12px" }, s.when),
+          h("div", { class: "out" }, h("b", null, "OUTPUT"), s.out),
+          h("a", { class: "arrowlink", href: s.href, style: "margin-top:10px;font-size:14px" }, "Open ", ico("arrow")))))),
+      note("Use", S.use)))];
+  }
+  if (sub === "relationships") {
+    const R = A.relationships;
+    const colors = [["var(--surface2)", "var(--muted)"], ["var(--blush)", "var(--pinkInk)"], ["var(--pink)", "#fff"], ["var(--navy)", "#fff"], ["var(--surface2)", "var(--muted)"]];
+    return [head(crumbs.concat([["Relationships"]]), "Activation rules · Purpose › Prepare › Engage › Follow up", "link", R.title, R.lede, actNav(sub)), h("main", null, h("div", { class: "in" },
+      rule("Relationship rule", R.rule),
+      sec("stages", "Four stages of every engagement", null,
+        h("div", { class: "timeline" }, R.stages.map((s, i) => h("div", { class: "card step" }, h("span", { class: "dot" }, i + 1),
+          h("h3", null, s.t), h("div", { class: "label" }, "Required decision"), h("div", null, s.q),
+          h("div", { class: "label" }, "Working material"), h("div", { class: "muted", style: "margin-bottom:12px" }, s.mat),
+          h("div", { class: "ctrl" }, h("b", { style: "color:var(--pinkInk);font-weight:500;font-size:11.5px;letter-spacing:.06em" }, "CONTROL "), s.ctrl))))),
+      sec("status", "Relationship status", "Track every carrier with one of these statuses.",
+        h("div", { class: "status" }, R.statuses.map((s, i) => [i ? h("span", { style: "color:var(--meta);padding:0" }, "›") : null, h("span", { style: `background:${colors[i][0]};color:${colors[i][1]}` }, s)]))),
+      note("Learning signal", R.signal)))];
+  }
+  if (sub === "carrier-selection") {
+    const C = A.carrier;
+    const state = h("div", { class: "gatestate no" }, "Tick all four to make the carrier eligible for scoring.");
+    const boxes = C.gate.map(g => h("label", null, h("input", { type: "checkbox", onchange: upd }), h("span", null, g)));
+    function upd() { const all = boxes.every(b => b.querySelector("input").checked); state.className = "gatestate " + (all ? "yes" : "no"); state.textContent = all ? "Passes the exclusion gate — score the route below." : "Tick all four to make the carrier eligible for scoring."; }
+    return [head(crumbs.concat([["Carrier selection"]]), "Activation rules · Carrier selection", "users", C.title, C.lede, actNav(sub)), h("main", null, h("div", { class: "in" },
+      h("div", { class: "split" },
+        sec("criteria", "Step 2 · Score the route", "Weights show how much each criterion counts.",
+          h("div", { class: "grid", style: "gap:8px" }, C.criteria.map(c => h("div", { class: "crit" },
+            h("b", { style: "font-weight:500" }, c.c), h("div", { class: "w" }, h("span", { class: "track" }, h("i", { style: "width:" + c.w * 4 + "%" })), h("b", null, c.w + "%")),
+            h("span", null, c.q), h("span", { class: "cls" }, c.cls.map(x => h("span", null, x))))))),
+        h("aside", { class: "gate", style: "margin-top:34px" }, h("div", { class: "label", style: "color:var(--pink);margin-top:0" }, "Step 1 · Exclusion gate"),
+          h("div", { style: "font-size:18px;color:#fff;font-weight:500;margin-bottom:6px" }, "Do not activate without:"), boxes, state)),
+      sec("output", "Step 3 · Output", "Revalidate assignments and metrics before activation.",
+        h("div", { class: "chips" }, C.outputs.map(([l, t]) => h("span", { class: "pill t-" + t, style: "font-size:13.5px;padding:6px 16px" }, l.toUpperCase())))),
+      h("div", { class: "src" }, C.evidence)))];
+  }
+  if (sub === "route-builder") {
+    const R = A.route;
+    return [head(crumbs.concat([["Route builder"]]), "Activation rules · Platform › Format › Distribution", "route", R.title, R.lede, actNav(sub)), h("main", null, h("div", { class: "in" },
+      rule("Operating rule", R.rule),
+      sec("route", "Five decisions for every route", null,
+        h("div", { class: "flow c5" }, R.steps.map((s, i) => h("div", { class: "card step" + (i === 4 ? " dark" : "") },
+          h("div", { class: "top" }, iconBox(["hub", "web", "briefing", "route", "chart"][i], "pink"), h("span", { class: "num" }, i + 1)),
+          h("h3", null, s.t), h("div", { class: "ask" }, s.ask), h("div", { class: "muted", style: "font-size:14px;margin-bottom:12px" }, s.opts),
+          h("div", { class: "ctrl", style: i === 4 ? "background:var(--navy2)" : "" }, s.ctrl))))),
+      note("Gate", R.gate, true), h("div", { class: "src", style: "margin-bottom:30px" }, R.use),
+      sec("terms", "Platform, format and distribution are different decisions", null, h("a", { class: "arrowlink", href: "#/basics/route-terms" }, "See how to use the terms ", ico("arrow")))))];
+  }
+  return pageNotFound();
+}
+
+function pageDirectory(params) {
+  const type = params.get("type") || "all", scope = params.get("scope") || "all", terr = params.get("terr") || "all", q = params.get("q") || "", id = params.get("id");
+  const header = head([["Start", "#/"], ["Working directory"]], "Working directory", "book", "Find an outlet, journalist, institution or creator.",
+    "Use the directory to identify relevant contacts and routes; validate each one locally before engagement.", checked());
+  const TYPES = [["all", "All"], ["outlet", "Media outlets"], ["journalist", "Journalists"], ["institution", "Institutions"], ["creator", "Creators"]];
+  const SCOPES = ["Local & regional", "Scottish", "Specialist & economic"];
+  const set = (k, v) => { const p = new URLSearchParams(params); if (v === "all" || !v) p.delete(k); else p.set(k, v); p.delete("id"); if (k === "type" && v !== "outlet") p.delete("scope"); location.hash = "#/directory" + (p.toString() ? "?" + p : ""); };
+  const input = h("input", { class: "dsearch", type: "search", placeholder: "Search names, outlets, topics…", value: q, "aria-label": "Search the directory" });
+  let tmr; input.addEventListener("input", () => { clearTimeout(tmr); tmr = setTimeout(() => { list.replaceChildren(...render(input.value)); }, 150); });
+  const filters = h("div", { class: "filters" },
+    h("div", { class: "row" }, h("span", null, "Type"), h("div", { class: "chips" }, TYPES.map(([k, l]) => h("button", { class: "chip" + (type === k ? " on" : ""), onclick: () => set("type", k) }, l)))),
+    type === "outlet" || type === "all" ? h("div", { class: "row" }, h("span", null, "Outlet scope"), h("div", { class: "chips" }, ["all"].concat(SCOPES).map(s => h("button", { class: "chip" + (scope === s ? " on" : ""), onclick: () => set("scope", s) }, s === "all" ? "Any" : s)))) : null,
+    h("div", { class: "row" }, h("span", null, "Territory"), h("div", { class: "chips" }, ["all"].concat(TN.map(t => String(t.n))).map(n => h("button", { class: "chip" + (terr === n ? " on" : ""), onclick: () => set("terr", n) }, n === "all" ? "Any" : n.padStart(2, "0") + " " + TN[n - 1].name)))),
+    h("div", { class: "row" }, h("span", null, "Search"), input));
+  const ruleText = type === "journalist" ? D.directoryRules.journalist : type === "institution" ? D.directoryRules.institution : type === "creator" ? D.directoryRules.creator : scope === "Scottish" ? D.directoryRules.outlet.scottish : scope === "Specialist & economic" ? D.directoryRules.outlet.specialist : D.directoryRules.outlet.local;
+  const list = h("div", { class: "grid", style: "gap:10px" });
+  function render(qq) {
+    const terms = (qq || "").toLowerCase().split(/\s+/).filter(Boolean);
+    const items = D.directory.filter(d => (type === "all" || d.type === type) && (scope === "all" || d.type !== "outlet" || d.scope === scope) && (scope === "all" || d.type === "outlet") &&
+      (terr === "all" || d.terr.includes(Number(terr))) && terms.every(w => [d.name, d.channels, d.footprint, d.when, d.scope].join(" ").toLowerCase().includes(w)));
+    const labels = { outlet: "Media outlet", journalist: "Journalists", institution: "Institution / validator", creator: "Creator / partner" };
+    const out = [h("div", { class: "count" }, items.length + " of " + D.directory.length + " entries")];
+    if (!items.length) out.push(h("div", { class: "card muted" }, "Nothing matches. Remove a filter or change the search."));
+    items.forEach(d => out.push(h("article", { class: "entry" + (d.id === id ? " hl" : ""), id: "e-" + d.id },
+      h("div", null, h("div", { class: "type" }, labels[d.type] + " · " + d.scope), h("h3", null, d.name),
+        d.links ? h("div", { class: "links" }, d.links.map(([l, u]) => safeUrl(u) ? h("a", { href: u, target: "_blank", rel: "noopener" }, l + " ↗") : h("span", null, l))) : null,
+        d.terr.length ? h("div", { class: "terrs" }, d.terr.map(n => h("a", { href: "#/territories/" + TN[n - 1].slug }, "In " + String(n).padStart(2, "0") + " " + TN[n - 1].name))) : null),
+      h("div", null, h("div", { class: "label", style: "margin-top:0" }, d.type === "journalist" ? "Outlet" : d.type === "creator" ? "Platforms / scale" : "Channels + social"), h("div", { class: "muted", style: "font-size:14px;margin-bottom:8px" }, d.channels),
+        h("div", { class: "fp" }, d.footprint), d.src ? h("div", { class: "src", style: "margin-top:4px" }, "Source: " + d.src) : null),
+      h("div", null, h("div", { class: "label", style: "margin-top:0" }, d.type === "outlet" ? "Why / when" : "Use"), h("div", null, d.when)))));
+    return out;
+  }
+  list.append(...render(q));
+  if (id) setTimeout(() => { const e = document.getElementById("e-" + id); if (e) e.scrollIntoView({ behavior: "smooth", block: "center" }); }, 60);
+  return [header, h("main", null, h("div", { class: "in" }, rule("Validation rule", ruleText), filters, list,
+    note("No implied endorsement", "Inclusion does not imply endorsement or willingness. Participation, quotation or information-sharing never implies support.", true)))];
+}
+
+function pageOperating() {
+  const O = D.operating;
+  const chain = h("div", { class: "tswitch" }, O.chain.map((c, i) => h("span", { style: "display:flex;align-items:center;gap:6px;border-radius:999px;padding:6px 14px;font-size:13.5px;background:" + (i === 4 ? "var(--pink)" : "var(--navy2)") + ";color:#fff" }, c)));
+  return [head([["Start", "#/"], ["Operating model"]], "Operating model · Roles & learning", "chart", O.title, O.lede, chain), h("main", null, h("div", { class: "in" },
+    h("div", { class: "split", style: "grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)" },
+      sec("who-decides", "Who decides what", "Decision sequence.",
+        h("div", { class: "grid", style: "gap:10px" }, O.sequence.map((s, i) => h("div", { class: "card", style: "display:flex;gap:16px" },
+          h("span", { class: "icon navy sm", style: "font-weight:500;font-size:14px" }, i + 1),
+          h("div", null, h("div", { class: "eyebrow" }, s.who), h("div", { style: "font-weight:500;font-size:16px" }, s.t), h("div", { class: "muted", style: "font-size:14.5px" }, s.d)))))),
+      sec("learning-signals", "What shows the route is working", "Measures and learning signals.",
+        h("div", { class: "volume" }, O.signals.map(s => h("div", { style: "display:flex;gap:12px;margin-bottom:14px" }, h("span", { class: "icon pink sm" }, ico("check")),
+          h("div", null, h("div", { style: "color:#fff;font-weight:500" }, s.t), h("div", { style: "color:var(--on2);font-size:14px" }, s.d))))))),
+    h("div", { class: "src" }, O.evidence)))];
+}
+
+function pageBasics(sub) {
+  const crumbs = [["Start", "#/"], ["Basics", "#/basics"]];
+  const nav = h("div", { class: "tswitch" }, [["how-to-use", "How to use"], ["platform-control", "Platform control"], ["route-terms", "Platform, format & distribution"]].map(([k, l]) => h("a", { href: "#/basics/" + k, class: (sub || "how-to-use") === k ? "on" : null }, l)));
+  if (sub === "platform-control") {
+    const P = D.platformControl;
+    return [head(crumbs.concat([["Platform control"]]), "Playbook basics · Platform control", "shield", P.title, P.lede, nav), h("main", null, h("div", { class: "in" },
+      sec("platforms", "What each platform is for", "Job — what the platform contributes · Publish — when Eneus should use it · Best format — what belongs there.",
+        h("div", { class: "grid g6" }, P.platforms.map(p => h("div", { class: "card", style: "display:flex;flex-direction:column" }, iconBox(p.icon, "navy"),
+          h("div", { style: "font-weight:500;font-size:16px;margin-top:12px" }, p.p),
+          h("div", { class: "label" }, "Job"), h("div", null, p.job),
+          h("div", { class: "label" }, "Publish"), h("div", null, h("span", { class: "pill " + (p.publish === "Selective" ? "t-support" : "t-cond") }, p.publish)),
+          h("div", { class: "label" }, "Best format"), h("div", { class: "muted", style: "font-size:14px" }, p.fmt))))),
+      note("Evidence cue", P.cue), h("p", { style: "margin-top:20px" }, h("a", { class: "arrowlink", href: "#/territories" }, "See each territory’s platform playcard ", ico("arrow")))))];
+  }
+  if (sub === "route-terms") {
+    const R = D.routeTerms;
+    return [head(crumbs.concat([["Platform, format & distribution"]]), "Playbook basics · Where › What › How", "route", R.title, R.lede, nav), h("main", null, h("div", { class: "in" },
+      h("div", { class: "flow c3", style: "margin-bottom:20px" }, R.cols.map((c, i) => h("div", { class: "card step", style: i === 1 ? "background:var(--blush)" : "" },
+        h("div", { class: "top" }, iconBox(["map", "briefing", "route"][i], "pink"), h("span", { class: "num", style: i === 1 ? "color:var(--pink)" : "" }, c.k)),
+        h("h3", null, String(i + 1).padStart(2, "0") + " · " + c.t), h("div", { class: "label", style: "margin-top:4px" }, c.q),
+        h("div", { class: "grid", style: "gap:6px;margin:10px 0 14px" }, c.items.map(x => h("span", { style: "background:" + (i === 1 ? "#fff" : "var(--bg)") + ";border-radius:999px;padding:5px 12px;font-size:14px" }, x))),
+        h("div", { class: "muted", style: "font-style:italic;margin-top:auto" }, c.rule)))),
+      note("Example", R.example, true)))];
+  }
+  return [head(crumbs.concat([["How to use"]]), "Playbook basics · How to use", "compass", "How to Use This Playbook.", "Built for Eneus and any agency, media partner or institution communicating about the Hunterston Data Centre.", nav), h("main", null, h("div", { class: "in" },
+    h("div", { class: "flow c3" }, D.howTo.map((x, i) => h("div", { class: "card step" + (i === 2 ? " dark" : "") },
+      h("div", { class: "top" }, iconBox(["compass", "map", "users"][i], i === 2 ? "pink" : "blush"), h("span", { class: "num", style: i === 2 ? "color:var(--pink)" : "" }, String(i + 1).padStart(2, "0"))),
+      h("h3", null, x.t), h("div", { class: "muted", style: "margin-top:6px" }, x.d)))),
+    h("p", { style: "margin-top:24px" }, h("a", { class: "btn pink", href: "#/" }, "Find the tool you need ", ico("arrow")))))];
+}
+
+function pageNotFound() { return [head([["Start", "#/"]], "Not found", "warn", "This page doesn’t exist.", null), h("main", null, h("div", { class: "in" }, h("a", { class: "btn pink", href: "#/" }, "Back to start")))]; }
+
+// ---------- search ----------
+const INDEX = [];
+(function buildIndex() {
+  const add = (title, where, href, text) => INDEX.push({ title, where, href, text: (title + " " + text).toLowerCase() });
+  D.needs.forEach(n => add(n.tool, "Start · I need to…", n.href, n.need + " " + n.covers));
+  TN.forEach(t => {
+    const base = "#/territories/" + t.slug;
+    add(String(t.n).padStart(2, "0") + " " + t.name, "Territory", base, [t.job, t.summary, t.task, t.distJob].join(" "));
+    add(t.media.title, "Territory " + t.n + " · Media", base + "/media", [t.media.sub, t.media.job, t.media.warn ? t.media.warn.text : "", t.media.activate || ""].join(" "));
+    t.media.outlets.forEach(o => add(o.name, "Territory " + t.n + " · " + t.name + " · Media", base + "/media", [o.why, o.cond, o.role, o.foot].join(" ")));
+    add(t.platforms.title, "Territory " + t.n + " · Platforms", base + "/platforms", [t.platforms.sub, t.platforms.job, t.platforms.note.text].join(" "));
+    t.platforms.rows.forEach(r => add(r.p + " in " + t.name, "Territory " + t.n + " · Platforms", base + "/platforms", [r.job, r.fmt, r.omp].join(" ")));
+  });
+  const A = D.activation;
+  A.system.steps.forEach(s => add(s.t, "Activation system", "#/activation/system", [s.controls, s.when, s.out].join(" ")));
+  A.relationships.stages.forEach(s => add(s.t, "Activation · Relationships", "#/activation/relationships", [s.q, s.mat, s.ctrl].join(" ")));
+  A.carrier.criteria.forEach(c => add(c.c + " (" + c.w + "%)", "Activation · Carrier selection", "#/activation/carrier-selection", c.q + " " + c.cls.join(" ")));
+  A.route.steps.forEach(s => add(s.t, "Activation · Route builder", "#/activation/route-builder", [s.ask, s.opts, s.ctrl].join(" ")));
+  D.directory.forEach(d => add(d.name, "Directory · " + d.scope, "#/directory?id=" + d.id + (d.type !== "outlet" ? "&type=" + d.type : ""), [d.channels, d.footprint, d.when].join(" ")));
+  D.platformControl.platforms.forEach(p => add(p.p + " account", "Basics · Platform control", "#/basics/platform-control", [p.job, p.publish, p.fmt].join(" ")));
+  D.operating.sequence.forEach(s => add(s.t, "Operating model", "#/operating-model", s.d));
+  D.operating.signals.forEach(s => add(s.t, "Operating model · Learning signals", "#/operating-model", s.d));
+})();
+function searchBox(big) {
+  const wrap = h("div", { class: "bigsearch", role: "search" });
+  const input = h("input", { type: "search", placeholder: "Search the playbook — e.g. BBC, consultation, LinkedIn, suppliers, moratorium", "aria-label": "Search the playbook", autocomplete: "off" });
+  const res = h("div", { class: "results", hidden: true });
+  let sel = -1;
+  input.addEventListener("input", () => {
+    const terms = input.value.toLowerCase().split(/\s+/).filter(Boolean); sel = -1;
+    if (!terms.length) { res.hidden = true; return; }
+    const hits = INDEX.map(e => ({ e, s: terms.every(w => e.text.includes(w)) ? terms.reduce((a, w) => a + (e.title.toLowerCase().includes(w) ? 3 : 1), 0) : 0 })).filter(x => x.s).sort((a, b) => b.s - a.s).slice(0, 12);
+    res.replaceChildren(...(hits.length ? hits.map(({ e }) => h("a", { href: e.href }, h("small", null, e.where), e.title)) : [h("div", { class: "none" }, "No matches. Try an outlet, platform or topic.")]));
+    res.hidden = false;
+  });
+  input.addEventListener("keydown", ev => {
+    const links = [...res.querySelectorAll("a")]; if (!links.length) return;
+    if (ev.key === "ArrowDown" || ev.key === "ArrowUp") { ev.preventDefault(); sel = (sel + (ev.key === "ArrowDown" ? 1 : -1) + links.length) % links.length; links.forEach((l, i) => l.classList.toggle("sel", i === sel)); }
+    if (ev.key === "Enter") { (links[sel] || links[0]).click(); }
+    if (ev.key === "Escape") res.hidden = true;
+  });
+  res.addEventListener("click", () => { res.hidden = true; input.value = ""; });
+  wrap.append(ico("search"), input, res);
+  return wrap;
+}
+
+// ---------- router ----------
+let currentRoute = "#/";
+function route() {
+  const raw = location.hash || "#/";
+  const [path, qs] = raw.slice(1).split("?");
+  const params = new URLSearchParams(qs || "");
+  const parts = path.split("/").filter(Boolean);
+  currentRoute = "#/" + parts.join("/");
+  let view, key = parts[0] || "home";
+  if (!parts.length) view = pageHome();
+  else if (parts[0] === "territories") view = parts[1] ? pageTerritory(parts[1], parts[2]) : pageTerritories();
+  else if (parts[0] === "activation") view = pageActivation(parts[1]);
+  else if (parts[0] === "directory") view = pageDirectory(params);
+  else if (parts[0] === "operating-model") view = pageOperating();
+  else if (parts[0] === "basics") view = pageBasics(parts[1]);
+  else view = pageNotFound();
+  app.replaceChildren(...view);
+  document.querySelectorAll("#navlinks a").forEach(a => a.classList.toggle("on", a.dataset.k === key));
+  document.getElementById("navlinks").classList.remove("open");
+  const s = params.get("s");
+  if (s) setTimeout(() => document.getElementById(s)?.scrollIntoView({ behavior: "smooth" }), 50);
+  else if (!params.get("id")) window.scrollTo(0, 0);
+  const t = document.querySelector("h1"); document.title = (t && parts.length ? t.textContent + " · " : "") + "Hunterston Communication Playbook";
+}
+window.addEventListener("hashchange", route);
+document.getElementById("menubtn").onclick = () => document.getElementById("navlinks").classList.toggle("open");
+function focusSearch() {
+  if (location.hash && location.hash !== "#/") { location.hash = "#/"; setTimeout(() => document.querySelector(".bigsearch input")?.focus(), 80); }
+  else document.querySelector(".bigsearch input")?.focus();
+}
+document.getElementById("searchbtn").onclick = focusSearch;
+document.addEventListener("keydown", e => { if (e.key === "/" && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); focusSearch(); } });
+route();
+}
+</script>
+</body>
+</html>

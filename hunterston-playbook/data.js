@@ -237,7 +237,7 @@ window.PB = {
     },
     carrier: {
       title: "Choose the carrier by route quality—not audience size alone.", lede: "A named outlet, voice or institution becomes eligible for activation only after it passes a transparent selection test.",
-      gate: ["A current role/contact", "A source-ready fact base", "A follow-up or correction route", "Local validation of availability"],
+      gate: ["You have the right person, and they still have this role", "There is an up-to-date Eneus page to link to", "Someone is ready to answer questions and fix mistakes", "The local team has confirmed they are available"],
       criteria: [
         { c: "Decision relevance", w: 25, q: "Can this carrier reach someone who must decide, test or act?", cls: ["Primary", "Not relevant"] },
         { c: "Audience + geographic fit", w: 20, q: "Does its remit or footprint match the geography or decision audience?", cls: ["Local", "Regional", "National"] },

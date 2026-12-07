@@ -336,7 +336,7 @@ function guideContent() {
   return [h("div", { class: "wtitle", id: "guide-title" }, "How to use this site in three steps"),
     h("ol", null,
       h("li", null, h("b", null, "Choose what you are communicating about"), " on the start page — one of five topics."),
-      h("li", null, h("b", null, "Follow the four steps"), " on that topic’s page: who carries it, where to publish, what to check before activating, and what signs to look for after."),
+      h("li", null, h("b", null, "Follow the four steps"), " on that topic’s page: media to approach, where Eneus posts it, what to check before activating, and what signs to look for after."),
       h("li", null, h("b", null, "Check names in the Directory"), " and validate them locally before any approach.")),
     h("p", { class: "muted", style: "font-size:14px;margin:0 0 14px" }, "Menu: ", h("b", { style: "font-weight:500" }, "Plan a communication"), " starts here · ", h("b", { style: "font-weight:500" }, "Platforms"), " answers platform questions · ", h("b", { style: "font-weight:500" }, "Directory"), " lists outlets and contacts · ", h("b", { style: "font-weight:500" }, "How it works"), " holds the full method. Press / to search.")];
 }
@@ -359,7 +359,7 @@ function pageHome() {
   const hero = h("header", { class: "hero" }, h("div", { class: "in" },
     h("div", { class: "kicker" }, h("i", null, ico("book")), "For Eneus and its communication partners"),
     h("h1", null, "Hunterston Communication Playbook"),
-    h("p", { class: "lede" }, "Choose a topic and follow a step-by-step route: who should carry it, where to publish, what to check before activating, and what signs to look for after.")));
+    h("p", { class: "lede" }, "Choose a topic and follow a step-by-step route: media to approach, where Eneus posts it, what to check before activating, and what signs to look for after.")));
   const topics = h("section", { id: "topics" }, h("h2", { style: "font-size:24px;margin-bottom:14px" }, "What are you communicating about?"), h("div", { class: "topics" }, TN.map(t => h("a", { class: "topic", href: "#/plan/" + t.slug },
     iconBox(TOPIC_ICON[t.n], "pink"), h("div", { class: "tt" }, t.task), h("div", { class: "td" }, t.summary),
     h("span", { class: "arrowlink" }, "Open the route ", ico("arrow"))))));
@@ -382,11 +382,11 @@ function pageRoadmap(slug) {
   const sw = h("div", { class: "tswitch" }, TN.map(x => h("a", { href: "#/plan/" + x.slug, class: x === t ? "on" : null, title: x.task }, x === t ? x.task : String(x.n).padStart(2, "0"))));
   const header = head([["Plan a communication", "#/"], [t.task]], "Topic " + t.n + " of 5 · " + t.name, TOPIC_ICON[t.n], t.task,
     t.summary + " Follow the four steps below.", sw);
-  const steps = h("nav", { class: "steps", "aria-label": "Steps" }, [["who", "1 · Who carries it"], ["where", "2 · Where to publish"], ["check", "3 · Before you activate"], ["measure", "4 · What to watch after"]].map(([id, l]) =>
+  const steps = h("nav", { class: "steps", "aria-label": "Steps" }, [["who", "1 · Media to approach"], ["where", "2 · Where Eneus posts it"], ["check", "3 · Before you activate"], ["measure", "4 · What to watch after"]].map(([id, l]) =>
     h("a", { href: "#/plan/" + slug + "?s=" + id }, l)));
 
   const max = Math.max(...P.bars.data.map(d => d[1]));
-  const s1 = h("section", { id: "who", class: "stepsec" }, stepHead(1, "Who carries it", M.title),
+  const s1 = h("section", { id: "who", class: "stepsec" }, stepHead(1, "Media to approach", M.title),
     h("div", { class: "grid g4" }, M.outlets.map(o => h("div", { class: "card outlet" },
       h("h3", null, o.name), h("div", null, h("span", { class: "pill t-" + o.tier, title: TIER_HELP[o.tier] }, o.role.toUpperCase())), h("div", { class: "cond" }, o.cond),
       h("div", { class: "why" }, o.why), h("div", { class: "foot" }, o.foot),
@@ -394,7 +394,7 @@ function pageRoadmap(slug) {
     legend(), M.warn ? note(M.warn.label, M.warn.text, true) : null,
     more("Why these outlets", h("p", null, M.sub), rule("Media job", M.job), h("div", { class: "src" }, M.sources)));
 
-  const s2 = h("section", { id: "where", class: "stepsec" }, stepHead(2, "Where to publish", P.title),
+  const s2 = h("section", { id: "where", class: "stepsec" }, stepHead(2, "Where Eneus posts it", P.title),
     h("div", null,
       h("div", { class: "ptable" }, h("div", { class: "phead" }, h("span", null, "Platform"), h("span", null, "Job"), h("span", null, "Best format"), h("span", null, "Own / monitor / publish")),
         P.rows.map(r => h("div", { class: "prow" }, h("a", { class: "p", href: "#/platforms?p=" + platKey(r.p), title: "General rules for " + r.p }, iconBox(r.icon, "navy", true), r.p), h("span", null, r.job), h("span", { class: "fmt" }, r.fmt), h("span", { class: "omp" }, r.omp)))),
@@ -638,10 +638,10 @@ const INDEX = [];
   TN.forEach(t => {
     const base = "#/plan/" + t.slug;
     add(t.task, "Topic route", base, [t.name, t.job, t.summary, t.distJob].join(" "));
-    add(t.media.title, t.task + " · Who carries it", base + "?s=who", [t.media.sub, t.media.job, t.media.warn ? t.media.warn.text : "", t.media.activate || ""].join(" "));
-    t.media.outlets.forEach(o => add(o.name, t.task + " · Who carries it", base + "?s=who", [o.why, o.cond, o.role, o.foot].join(" ")));
-    add(t.platforms.title, t.task + " · Where to publish", base + "?s=where", [t.platforms.sub, t.platforms.job, t.platforms.note.text].join(" "));
-    t.platforms.rows.forEach(r => add(r.p + " · " + t.task, "Where to publish", base + "?s=where", [r.job, r.fmt, r.omp].join(" ")));
+    add(t.media.title, t.task + " · Media to approach", base + "?s=who", [t.media.sub, t.media.job, t.media.warn ? t.media.warn.text : "", t.media.activate || ""].join(" "));
+    t.media.outlets.forEach(o => add(o.name, t.task + " · Media to approach", base + "?s=who", [o.why, o.cond, o.role, o.foot].join(" ")));
+    add(t.platforms.title, t.task + " · Where Eneus posts it", base + "?s=where", [t.platforms.sub, t.platforms.job, t.platforms.note.text].join(" "));
+    t.platforms.rows.forEach(r => add(r.p + " · " + t.task, "Where Eneus posts it", base + "?s=where", [r.job, r.fmt, r.omp].join(" ")));
   });
   const A = D.activation;
   A.system.steps.forEach(s => add(s.t, "Activation system", "#/activation/system", [s.controls, s.when, s.out].join(" ")));

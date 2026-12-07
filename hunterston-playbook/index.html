@@ -336,7 +336,7 @@ function guideContent() {
   return [h("div", { class: "wtitle", id: "guide-title" }, "How to use this site in three steps"),
     h("ol", null,
       h("li", null, h("b", null, "Choose what you are communicating about"), " on the start page — one of five topics."),
-      h("li", null, h("b", null, "Follow the four steps"), " on that topic’s page: who carries it, where to publish, what to check before activating, and how to know it worked."),
+      h("li", null, h("b", null, "Follow the four steps"), " on that topic’s page: who carries it, where to publish, what to check before activating, and what signs to look for after."),
       h("li", null, h("b", null, "Check names in the Directory"), " and validate them locally before any approach.")),
     h("p", { class: "muted", style: "font-size:14px;margin:0 0 14px" }, "Menu: ", h("b", { style: "font-weight:500" }, "Plan a communication"), " starts here · ", h("b", { style: "font-weight:500" }, "Platforms"), " answers platform questions · ", h("b", { style: "font-weight:500" }, "Directory"), " lists outlets and contacts · ", h("b", { style: "font-weight:500" }, "How it works"), " holds the full method. Press / to search.")];
 }
@@ -359,7 +359,7 @@ function pageHome() {
   const hero = h("header", { class: "hero" }, h("div", { class: "in" },
     h("div", { class: "kicker" }, h("i", null, ico("book")), "For Eneus and its communication partners"),
     h("h1", null, "Hunterston Communication Playbook"),
-    h("p", { class: "lede" }, "Choose a topic and follow a step-by-step route: who should carry it, where to publish, what to check before activating and how to know it worked.")));
+    h("p", { class: "lede" }, "Choose a topic and follow a step-by-step route: who should carry it, where to publish, what to check before activating, and what signs to look for after.")));
   const topics = h("section", { id: "topics" }, h("h2", { style: "font-size:24px;margin-bottom:14px" }, "What are you communicating about?"), h("div", { class: "topics" }, TN.map(t => h("a", { class: "topic", href: "#/plan/" + t.slug },
     iconBox(TOPIC_ICON[t.n], "pink"), h("div", { class: "tt" }, t.task), h("div", { class: "td" }, t.summary),
     h("span", { class: "arrowlink" }, "Open the route ", ico("arrow"))))));
@@ -382,7 +382,7 @@ function pageRoadmap(slug) {
   const sw = h("div", { class: "tswitch" }, TN.map(x => h("a", { href: "#/plan/" + x.slug, class: x === t ? "on" : null, title: x.task }, x === t ? x.task : String(x.n).padStart(2, "0"))));
   const header = head([["Plan a communication", "#/"], [t.task]], "Topic " + t.n + " of 5 · " + t.name, TOPIC_ICON[t.n], t.task,
     t.summary + " Follow the four steps below.", sw);
-  const steps = h("nav", { class: "steps", "aria-label": "Steps" }, [["who", "1 · Who carries it"], ["where", "2 · Where to publish"], ["check", "3 · Before you activate"], ["measure", "4 · Did it work?"]].map(([id, l]) =>
+  const steps = h("nav", { class: "steps", "aria-label": "Steps" }, [["who", "1 · Who carries it"], ["where", "2 · Where to publish"], ["check", "3 · Before you activate"], ["measure", "4 · What to watch after"]].map(([id, l]) =>
     h("a", { href: "#/plan/" + slug + "?s=" + id }, l)));
 
   const max = Math.max(...P.bars.data.map(d => d[1]));
@@ -408,16 +408,16 @@ function pageRoadmap(slug) {
   const state = h("div", { class: "gatestate no" }, "Tick all four before you approach a carrier.");
   const boxes = C.gate.map(g => h("label", null, h("input", { type: "checkbox", onchange: upd }), h("span", null, g)));
   const resetGate = h("button", { class: "gatereset", onclick: () => { boxes.forEach(b => b.querySelector("input").checked = false); upd(); } }, "Reset checklist");
-  function upd() { const all = boxes.every(b => b.querySelector("input").checked); state.className = "gatestate " + (all ? "yes" : "no"); state.textContent = all ? "Ready: the carrier passes the exclusion gate." : "Tick all four before you approach a carrier."; }
+  function upd() { const all = boxes.every(b => b.querySelector("input").checked); state.className = "gatestate " + (all ? "yes" : "no"); state.textContent = all ? "Ready: you can contact them." : "Tick all four before you contact anyone."; }
   const s3 = h("section", { id: "check", class: "stepsec" }, stepHead(3, "Before you activate", "Tick the four checks before approaching any outlet or contact."),
     h("div", null,
-      h("div", { class: "gate", style: "max-width:560px" }, h("div", { class: "label", style: "color:var(--pink);margin-top:0" }, "Do not activate without"), boxes, state, resetGate,
+      h("div", { class: "gate", style: "max-width:560px" }, h("div", { class: "label", style: "color:var(--pink);margin-top:0" }, "Before you contact anyone, check that"), boxes, state, resetGate,
         h("a", { class: "arrowlink", href: "#/activation/carrier-selection", style: "color:var(--pink);margin-top:12px;font-size:14px" }, "Full carrier selection criteria ", ico("arrow"))),
       more("How to manage the relationship (4 stages)", rule("Relationship rule", R.rule),
         h("div", { class: "grid g2" }, R.stages.map((s, i) => h("div", { class: "card", style: "padding:16px 18px" },
           h("div", { class: "eyebrow" }, (i + 1) + " · " + s.t), h("div", { style: "font-size:14.5px" }, s.q), h("div", { class: "muted", style: "font-size:13.5px;margin-top:6px" }, "Control: " + s.ctrl)))))));
 
-  const s4 = h("section", { id: "measure", class: "stepsec" }, stepHead(4, "Did it work?", "Look for these signals after activation."),
+  const s4 = h("section", { id: "measure", class: "stepsec" }, stepHead(4, "What to watch after", "Look for these signals after activation."),
     M.activate ? h("div", { class: "actsig", style: "margin:0 0 14px" }, h("div", { class: "a" }, h("b", null, "ACTIVATE WHEN"), M.activate), h("div", { class: "s" }, h("b", null, "SIGNAL"), M.signal)) : null,
     h("div", { class: "card checks" }, D.operating.signals.map(s => h("div", { class: "chk" }, h("span", { class: "icon pink sm" }, ico("check")), h("div", null, h("b", null, s.t), " — ", h("span", { class: "muted" }, s.d))))),
     note("Learning signal", R.signal));
@@ -514,7 +514,7 @@ function pageActivation(sub) {
     const state = h("div", { class: "gatestate no" }, "Tick all four to make the carrier eligible for scoring.");
     const boxes = C.gate.map(g => h("label", null, h("input", { type: "checkbox", onchange: upd }), h("span", null, g)));
   const resetGate = h("button", { class: "gatereset", onclick: () => { boxes.forEach(b => b.querySelector("input").checked = false); upd(); } }, "Reset checklist");
-    function upd() { const all = boxes.every(b => b.querySelector("input").checked); state.className = "gatestate " + (all ? "yes" : "no"); state.textContent = all ? "Passes the exclusion gate — score the route below." : "Tick all four to make the carrier eligible for scoring."; }
+    function upd() { const all = boxes.every(b => b.querySelector("input").checked); state.className = "gatestate " + (all ? "yes" : "no"); state.textContent = all ? "Ready: now score the route below." : "Tick all four before you score this contact."; }
     return [head(crumbs.concat([["Carrier selection"]]), "Activation rules · Carrier selection", "users", C.title, C.lede, actNav(sub)), h("main", null, h("div", { class: "in" },
       h("div", { class: "split" },
         sec("criteria", "Step 2 · Score the route", "Weights show how much each criterion counts.",
@@ -522,7 +522,7 @@ function pageActivation(sub) {
             h("b", { style: "font-weight:500" }, c.c), h("div", { class: "w" }, h("span", { class: "track" }, h("i", { style: "width:" + c.w * 4 + "%" })), h("b", null, c.w + "%")),
             h("span", null, c.q), h("span", { class: "cls" }, c.cls.map(x => h("span", null, x))))))),
         h("aside", { class: "gate", style: "margin-top:34px" }, h("div", { class: "label", style: "color:var(--pink);margin-top:0" }, "Step 1 · Exclusion gate"),
-          h("div", { style: "font-size:18px;color:#fff;font-weight:500;margin-bottom:6px" }, "Do not activate without:"), boxes, state, resetGate)),
+          h("div", { style: "font-size:18px;color:#fff;font-weight:500;margin-bottom:6px" }, "Before you contact anyone, check that:"), boxes, state, resetGate)),
       sec("output", "Step 3 · Output", "Revalidate assignments and metrics before activation.",
         h("div", { class: "chips" }, C.outputs.map(([l, t]) => h("span", { class: "pill t-" + t, style: "font-size:13.5px;padding:6px 16px" }, l.toUpperCase())))),
       h("div", { class: "src" }, C.evidence)))];
